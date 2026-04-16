@@ -45,6 +45,12 @@ task:
   offline-check-delay-ms: 60000
   offline-minutes: 10
 
+ai:
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY}
+    model: deepseek-chat
+    url: https://api.deepseek.com/chat/completions
+
 app:
   cors:
     allowed-origins:

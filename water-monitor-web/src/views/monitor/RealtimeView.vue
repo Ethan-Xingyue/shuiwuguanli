@@ -10,6 +10,12 @@
       </el-space>
     </div>
 
+    <!-- 右侧悬浮 AI 按钮 -->
+    <div class="ai-fab" @click="openAiDialog">
+      <el-icon :size="18"><ChatDotRound /></el-icon>
+      <span>AI预警</span>
+    </div>
+
     <section class="panel panel--glass">
       <el-form :model="filter" inline class="filter-form">
         <el-form-item label="所属区域">
@@ -71,14 +77,46 @@
         </el-table-column>
       </el-table>
     </section>
+    <!-- AI 预警建议侧边栏 -->
+    <el-drawer v-model="aiDialog.visible" title="AI 预警建议" direction="rtl" size="420px" :close-on-click-modal="false">
+      <div style="padding:0 4px">
+        <el-form inline style="margin-bottom:16px">
+          <el-form-item label="分析条数">
+            <el-input-number v-model="aiDialog.dataCount" :min="5" :max="100" style="width:120px" />
+          </el-form-item>
+          <el-form-item label="限定设备">
+            <el-select v-model="aiDialog.deviceId" placeholder="全部设备" clearable style="width:140px">
+              <el-option v-for="item in deviceOptions" :key="item.value" :label="item.label" :value="item.value" />
+            </el-select>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" :loading="aiDialog.loading" @click="fetchAiAdvice">开始分析</el-button>
+          </el-form-item>
+        </el-form>
+
+        <div v-if="aiDialog.loading" style="text-align:center;padding:60px 0">
+          <el-icon class="is-loading" :size="32"><Loading /></el-icon>
+          <p style="margin-top:12px;color:#888">AI 分析中，请稍候...</p>
+        </div>
+        <template v-else-if="aiDialog.advice">
+          <el-alert v-if="aiDialog.meta" type="info" :closable="false" style="margin-bottom:16px">
+            共分析 {{ aiDialog.meta.analyzedCount }} 条数据，其中异常 {{ aiDialog.meta.abnormalCount }} 条
+          </el-alert>
+          <div style="line-height:1.8;font-size:14px">
+            <p v-for="(para, i) in aiDialog.advice.split('\n\n')" :key="i" style="margin-bottom:12px;white-space:pre-wrap">{{ para }}</p>
+          </div>
+        </template>
+      </div>
+    </el-drawer>
   </div>
 </template>
 
 <script setup>
 import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage } from 'element-plus';
+import { Loading, ChatDotRound } from '@element-plus/icons-vue';
 import { getDeviceOptions } from '../../api/device';
-import { getMonitorRealtime } from '../../api/monitor';
+import { getMonitorRealtime, streamAiAdvice } from '../../api/monitor';
 
 const loading = ref(false);
 const realtimeRows = ref([]);
@@ -95,6 +133,48 @@ const filter = reactive({
 });
 
 const areaOptions = ['东城区', '西城区', '南城区', '北城区', '开发区'];
+
+const aiDialog = reactive({
+  visible: false,
+  loading: false,
+  dataCount: 20,
+  deviceId: null,
+  result: null,
+  advice: '',
+  meta: null,
+  _ctrl: null,
+});
+
+function openAiDialog() {
+  aiDialog.result = null;
+  aiDialog.advice = '';
+  aiDialog.meta = null;
+  aiDialog.visible = true;
+}
+
+async function fetchAiAdvice() {
+  aiDialog.loading = true;
+  aiDialog.result = null;
+  aiDialog.advice = '';
+
+  let ctrl;
+  ctrl = streamAiAdvice(
+    { deviceId: aiDialog.deviceId || null, dataCount: aiDialog.dataCount },
+    {
+      onMeta(meta) { aiDialog.meta = meta; },
+      onToken(token) {
+        aiDialog.loading = false;
+        aiDialog.advice += token;
+      },
+      onDone() { aiDialog.loading = false; },
+      onError(e) {
+        aiDialog.loading = false;
+        ElMessage.error(e.message || 'AI 分析失败');
+      },
+    }
+  );
+  aiDialog._ctrl = ctrl;
+}
 
 function rowClass({ row }) {
   return row.status === 'abnormal' ? 'abnormal-row' : '';
@@ -181,6 +261,31 @@ onBeforeUnmount(() => {
 
 :deep(.abnormal-row) {
   --el-table-tr-bg-color: #fff4f4;
+}
+
+.ai-fab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #67c23a;
+  color: #fff;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+  font-size: 13px;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+  z-index: 999;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.ai-fab:hover {
+  background: #529b2e;
 }
 
 @media (max-width: 68.75rem) {

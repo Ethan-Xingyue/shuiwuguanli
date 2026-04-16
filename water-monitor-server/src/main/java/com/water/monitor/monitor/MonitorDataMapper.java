@@ -9,12 +9,29 @@ import com.water.monitor.monitor.dto.RealtimeQuery;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
-
 import java.util.List;
 import java.util.Map;
 
 @Mapper
 public interface MonitorDataMapper extends BaseMapper<WmMonitorData> {
+
+    @Select({"<script>",
+            "SELECT d.device_name AS deviceName, p.point_name AS pointName, p.metric_type AS metricType,",
+            "m.metric_value AS value, p.unit, p.upper_limit AS upper, p.lower_limit AS lower, m.collect_time AS collectTime,",
+            "CASE WHEN m.metric_value &gt; p.upper_limit OR m.metric_value &lt; p.lower_limit THEN 'abnormal' ELSE 'normal' END AS status ",
+            "FROM wm_monitor_data m ",
+            "JOIN wm_point p ON m.point_id = p.id ",
+            "JOIN wm_device d ON m.device_id = d.id ",
+            "<where>",
+            "<if test='deviceId != null'> AND m.device_id = #{deviceId} </if>",
+            "<if test='pointId != null'> AND m.point_id = #{pointId} </if>",
+            "</where>",
+            "ORDER BY m.collect_time DESC",
+            "LIMIT #{count}",
+            "</script>"})
+    List<Map<String, Object>> selectRecentForAi(@Param("deviceId") Long deviceId,
+                                                @Param("pointId") Long pointId,
+                                                @Param("count") int count);
 
     @Select({"<script>",
             "SELECT d.device_name AS deviceName, p.point_name AS pointName, p.metric_type AS metricType,",
