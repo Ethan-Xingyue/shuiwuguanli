@@ -1,0 +1,4 @@
+﻿id,username,password,real_name,role_id,status,create_time
+1,admin,$2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza,ϵͳ����Ա,1,1,2026-03-01 08:00:00
+2,monitor,$2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza,���ֵ��Ա,2,1,2026-03-05 09:30:00
+3,operator,$2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza,�ֳ���άԱ,3,1,2026-03-06 15:18:00

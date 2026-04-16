@@ -1,0 +1,1283 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-04-14T13:16:45.008+08:00  INFO 17800 --- [water-monitor-server] [           main] c.water.monitor.WaterMonitorApplication  : Starting WaterMonitorApplication v0.0.1-SNAPSHOT using Java 17.0.12 with PID 17800 (C:\Users\36018\Desktop\新建文件夹\water-monitor-server\target\water-monitor-server-0.0.1-SNAPSHOT.jar started by 36018 in C:\Users\36018\Desktop\新建文件夹\water-monitor-server)
+2026-04-14T13:16:45.008+08:00  INFO 17800 --- [water-monitor-server] [           main] c.water.monitor.WaterMonitorApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T13:16:46.988+08:00  INFO 17800 --- [water-monitor-server] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-04-14T13:16:47.010+08:00  INFO 17800 --- [water-monitor-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T13:16:47.011+08:00  INFO 17800 --- [water-monitor-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-04-14T13:16:47.059+08:00  INFO 17800 --- [water-monitor-server] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T13:16:47.059+08:00  INFO 17800 --- [water-monitor-server] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1964 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /192.168.10.197 network interface 
+Get network interface info: name:wlan2 (Intel(R) Wi-Fi 6 AX201 160MHz)
+Initialization Sequence datacenterId:28 workerId:12
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.7 
+2026-04-14T13:16:48.853+08:00  INFO 17800 --- [water-monitor-server] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-04-14T13:16:48.877+08:00  INFO 17800 --- [water-monitor-server] [           main] c.water.monitor.WaterMonitorApplication  : Started WaterMonitorApplication in 4.611 seconds (process running for 5.348)
+2026-04-14T13:17:27.259+08:00  INFO 17800 --- [water-monitor-server] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T13:17:27.260+08:00  INFO 17800 --- [water-monitor-server] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T13:17:27.261+08:00  INFO 17800 --- [water-monitor-server] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a9e1a4] was not registered for synchronization because synchronization is not active
+2026-04-14T13:17:27.606+08:00  INFO 17800 --- [water-monitor-server] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-14T13:17:28.031+08:00  INFO 17800 --- [water-monitor-server] [nio-8080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@20caa544
+2026-04-14T13:17:28.034+08:00  INFO 17800 --- [water-monitor-server] [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@288731697 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a9e1a4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b1ff9db] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1383914249 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b1ff9db]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4781cb93] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1752552877 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4781cb93]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7a17874] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1492770592 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device WHERE status = 'online'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7a17874]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@357e1847] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@965780548 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device WHERE status = 'offline'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@357e1847]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3744bae3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1916608620 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_alarm WHERE DATE(alarm_time) = CURRENT_DATE
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3744bae3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52cd5790] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1078754440 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_work_order WHERE status IN ('pending','assigned','processing')
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 20
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52cd5790]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ef3e626] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@46274061 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_device
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id, device_code AS code, device_name AS name, device_type AS type, area_name AS area, install_address AS address, status, create_time AS createTime FROM wm_device ORDER BY id DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, code, name, type, area, address, status, createTime
+<==        Row: 5, D005, 开发区流量计-11, 流量, 开发区, 科创大道主干线, online, 2026-03-14 12:40:51
+<==        Row: 4, D004, 北区液位监测-04, 液位, 北城区, 北区高位水池, online, 2026-03-10 14:28:20
+<==        Row: 3, D003, 南水厂余氯-03, 水质, 南城区, 南水厂二级沉淀池, fault, 2026-03-06 08:05:00
+<==        Row: 2, D002, 东区流量计-02, 流量, 东城区, 东环路 18 号, offline, 2026-03-03 09:12:10
+<==        Row: 1, D001, 西门泵站-01, 压力, 西城区, 西门供水管网 A 段, online, 2026-03-01 10:20:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ef3e626]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3dd13e2e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1051681993 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_point p
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT p.id, p.point_code AS code, p.point_name AS name, d.device_name AS device, p.metric_type AS metricType, p.unit, p.upper_limit AS upper, p.lower_limit AS lower, p.enabled FROM wm_point p LEFT JOIN wm_device d ON p.device_id = d.id ORDER BY p.id DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, code, name, device, metricType, unit, upper, lower, enabled
+<==        Row: 5, P005, 开发区主线流量, 开发区流量计-11, 流量, m3/h, 160.0000, 35.0000, 1
+<==        Row: 4, P004, 北区液位, 北区液位监测-04, 液位, m, 8.0000, 2.0000, 1
+<==        Row: 3, P003, 南厂余氯, 南水厂余氯-03, 水质, mg/L, 1.2000, 0.3000, 1
+<==        Row: 2, P002, 东环流量, 东区流量计-02, 流量, m3/h, 140.0000, 25.0000, 1
+<==        Row: 1, P001, 西门主压, 西门泵站-01, 压力, MPa, 0.4800, 0.2100, 1
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3dd13e2e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3d617bc7] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@524118659 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT d.device_name AS deviceName, p.point_name AS pointName, p.metric_type AS metricType, m.metric_value AS value, p.unit, p.upper_limit AS upper, p.lower_limit AS lower, m.collect_time AS collectTime, CASE WHEN m.metric_value > p.upper_limit OR m.metric_value < p.lower_limit THEN 'abnormal' ELSE 'normal' END AS status FROM wm_monitor_data m JOIN wm_point p ON m.point_id = p.id JOIN wm_device d ON m.device_id = d.id JOIN (SELECT point_id, MAX(collect_time) AS max_time FROM wm_monitor_data GROUP BY point_id) lm ON m.point_id = lm.point_id AND m.collect_time = lm.max_time ORDER BY m.collect_time DESC
+==> Parameters: 
+<==    Columns: deviceName, pointName, metricType, value, unit, upper, lower, collectTime, status
+<==        Row: 西门泵站-01, 西门主压, 压力, 0.3340, MPa, 0.4800, 0.2100, 2026-04-13 23:55:00, normal
+<==        Row: 东区流量计-02, 东环流量, 流量, 97.8842, m3/h, 140.0000, 25.0000, 2026-04-13 23:55:00, normal
+<==        Row: 南水厂余氯-03, 南厂余氯, 水质, 1.0084, mg/L, 1.2000, 0.3000, 2026-04-13 23:55:00, normal
+<==        Row: 北区液位监测-04, 北区液位, 液位, 6.7740, m, 8.0000, 2.0000, 2026-04-13 23:55:00, normal
+<==        Row: 开发区流量计-11, 开发区主线流量, 流量, 131.2592, m3/h, 160.0000, 35.0000, 2026-04-13 23:55:00, normal
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3d617bc7]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9be41fe] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1892417695 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_monitor_data m JOIN wm_point p ON m.point_id = p.id
+==> Parameters: 
+<==    Columns: total
+<==        Row: 43200
+<==      Total: 1
+==>  Preparing: SELECT m.id, m.collect_time AS time, m.metric_value AS value, p.unit, CASE WHEN m.metric_value > p.upper_limit OR m.metric_value < p.lower_limit THEN '异常' ELSE '正常' END AS status FROM wm_monitor_data m JOIN wm_point p ON m.point_id = p.id ORDER BY m.collect_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, time, value, unit, status
+<==        Row: 43196, 2026-04-13 23:55:00, 131.2592, m3/h, 正常
+<==        Row: 43197, 2026-04-13 23:55:00, 6.7740, m, 正常
+<==        Row: 43198, 2026-04-13 23:55:00, 1.0084, mg/L, 正常
+<==        Row: 43199, 2026-04-13 23:55:00, 97.8842, m3/h, 正常
+<==        Row: 43200, 2026-04-13 23:55:00, 0.3340, MPa, 正常
+<==        Row: 43191, 2026-04-13 23:50:00, 130.9165, m3/h, 正常
+<==        Row: 43192, 2026-04-13 23:50:00, 7.0523, m, 正常
+<==        Row: 43193, 2026-04-13 23:50:00, 0.9333, mg/L, 正常
+<==        Row: 43194, 2026-04-13 23:50:00, 92.7380, m3/h, 正常
+<==        Row: 43195, 2026-04-13 23:50:00, 0.3072, MPa, 正常
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9be41fe]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4de845bf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2032903283 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_alarm a
+==> Parameters: 
+<==    Columns: total
+<==        Row: 126
+<==      Total: 1
+==>  Preparing: SELECT a.id, a.alarm_code AS code, d.device_name AS deviceName, p.point_name AS pointName, a.alarm_type AS alarmType, CASE a.alarm_level WHEN 'high' THEN '高' WHEN 'medium' THEN '中' ELSE '低' END AS level, a.alarm_content AS content, a.alarm_time AS alarmTime, CASE a.alarm_status WHEN 'pending' THEN '未处理' WHEN 'confirmed' THEN '已确认' WHEN 'processing' THEN '处理中' ELSE '已关闭' END AS status FROM wm_alarm a LEFT JOIN wm_device d ON a.device_id = d.id LEFT JOIN wm_point p ON a.point_id = p.id ORDER BY a.id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, code, deviceName, pointName, alarmType, level, content, alarmTime, status
+<==        Row: 147, A202604139020, 开发区流量计-11, null, 离线, 高, 开发区流量计-11 设备离线超过 10 分钟, 2026-04-13 15:58:18, 已关闭
+<==        Row: 146, A202604139019, 北区液位监测-04, null, 离线, 高, 北区液位监测-04 设备离线超过 10 分钟, 2026-04-13 16:58:18, 已关闭
+<==        Row: 145, A202604139018, 南水厂余氯-03, null, 离线, 高, 南水厂余氯-03 设备离线超过 10 分钟, 2026-04-13 17:58:18, 已关闭
+<==        Row: 144, A202604139017, 东区流量计-02, null, 离线, 高, 东区流量计-02 设备离线超过 10 分钟, 2026-04-13 18:58:18, 已关闭
+<==        Row: 143, A202604139016, 西门泵站-01, null, 离线, 高, 西门泵站-01 设备离线超过 10 分钟, 2026-04-13 19:58:18, 已关闭
+<==        Row: 142, A202604139015, 开发区流量计-11, null, 离线, 高, 开发区流量计-11 设备离线超过 10 分钟, 2026-04-13 20:58:18, 已关闭
+<==        Row: 141, A202604139014, 北区液位监测-04, null, 离线, 高, 北区液位监测-04 设备离线超过 10 分钟, 2026-04-13 21:58:18, 已关闭
+<==        Row: 140, A202604139013, 南水厂余氯-03, null, 离线, 高, 南水厂余氯-03 设备离线超过 10 分钟, 2026-04-13 22:58:18, 已关闭
+<==        Row: 139, A202604139012, 东区流量计-02, null, 离线, 高, 东区流量计-02 设备离线超过 10 分钟, 2026-04-13 23:58:18, 已关闭
+<==        Row: 138, A202604149011, 西门泵站-01, null, 离线, 高, 西门泵站-01 设备离线超过 10 分钟, 2026-04-14 00:58:18, 已关闭
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4de845bf]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7740c5bf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@450201546 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_work_order w
+==> Parameters: 
+<==    Columns: total
+<==        Row: 120
+<==      Total: 1
+==>  Preparing: SELECT w.id, w.work_order_code AS code, w.title, a.alarm_code AS sourceAlarm, u.real_name AS assignee, CASE w.status WHEN 'pending' THEN '待处理' WHEN 'assigned' THEN '已派单' WHEN 'processing' THEN '处理中' WHEN 'finished' THEN '已完成' ELSE '已关闭' END AS status, w.create_time AS createTime, w.finish_time AS finishTime FROM wm_work_order w LEFT JOIN wm_alarm a ON w.source_alarm_id = a.id LEFT JOIN sys_user u ON w.assignee_id = u.id ORDER BY w.id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, code, title, sourceAlarm, assignee, status, createTime, finishTime
+<==        Row: 120, W202603170120, 北区液位监测-04 异常处理工单, A202603170007, 监控值班员, 已关闭, 2026-03-17 08:30:00, 2026-03-17 10:15:00
+<==        Row: 119, W202603170119, 南水厂余氯-03 异常处理工单, A202603170008, 现场运维员, 已关闭, 2026-03-17 09:25:00, 2026-03-17 11:10:00
+<==        Row: 118, W202603170118, 东区流量计-02 异常处理工单, A202603170009, 监控值班员, 已关闭, 2026-03-17 10:20:00, 2026-03-17 12:05:00
+<==        Row: 117, W202603170117, 西门泵站-01 异常处理工单, A202603170010, 现场运维员, 已关闭, 2026-03-17 11:15:00, 2026-03-17 13:00:00
+<==        Row: 116, W202603180116, 开发区流量计-11 异常处理工单, A202603180011, 监控值班员, 已关闭, 2026-03-18 21:30:00, 2026-03-18 23:15:00
+<==        Row: 115, W202603180115, 北区液位监测-04 异常处理工单, A202603180012, 现场运维员, 已关闭, 2026-03-18 22:05:00, 2026-03-18 23:50:00
+<==        Row: 114, W202603180114, 南水厂余氯-03 异常处理工单, A202603180013, 监控值班员, 已关闭, 2026-03-18 22:40:00, 2026-03-19 00:25:00
+<==        Row: 113, W202603180113, 东区流量计-02 异常处理工单, A202603180014, 现场运维员, 已关闭, 2026-03-18 23:15:00, 2026-03-19 01:00:00
+<==        Row: 112, W202603180112, 西门泵站-01 异常处理工单, A202603180015, 监控值班员, 已关闭, 2026-03-18 23:50:00, 2026-03-19 01:35:00
+<==        Row: 111, W202603190111, 开发区流量计-11 异常处理工单, A202603190016, 现场运维员, 已关闭, 2026-03-19 19:30:00, 2026-03-19 21:15:00
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7740c5bf]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@97b1e5b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@994012736 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM sys_user u
+==> Parameters: 
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT u.id, u.username, u.real_name AS name, r.role_name AS role, u.status, u.create_time AS createTime FROM sys_user u LEFT JOIN sys_role r ON u.role_id = r.id ORDER BY u.id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, username, name, role, status, createTime
+<==        Row: 3, operator, 现场运维员, 运维人员, 1, 2026-03-06 15:18:00
+<==        Row: 2, monitor, 监控值班员, 监控员, 1, 2026-03-05 09:30:00
+<==        Row: 1, admin, 系统管理员, 管理员, 1, 2026-03-01 08:00:00
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@97b1e5b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7106f991] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1760413814 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_alarm_rule
+==> Parameters: 
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT id, rule_name AS name, rule_type AS type, metric_type AS metric, threshold_value AS threshold, enabled, remark FROM wm_alarm_rule ORDER BY id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, type, metric, threshold, enabled, remark
+<==        Row: 3, 离线规则, offline, 全部, 10.0000, 1, 超过 10 分钟无数据
+<==        Row: 2, 流量突变规则, mutation, 流量, 25.0000, 1, 两次采样差值大于 25
+<==        Row: 1, 压力阈值规则, threshold, 压力, 0.0000, 1, 按测点上下限判定
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7106f991]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@530b1ab] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1075468293 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM sys_log
+==> Parameters: 
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT username, operation_type AS type, operation_content AS content, operation_time AS time FROM sys_log ORDER BY id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: username, type, content, time
+<==        Row: admin, 数据初始化, 生成工单数据 120 条, 2026-04-14 11:58:18
+<==        Row: admin, 数据初始化, 生成告警数据 126 条, 2026-04-14 11:58:18
+<==        Row: admin, 数据初始化, 生成监测数据 43200 条, 2026-04-14 11:58:18
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@530b1ab]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3baf0bfd] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1651844018 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3baf0bfd]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@73857ca9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@808874439 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@73857ca9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b10e78b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1286285114 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b10e78b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c2ddbfb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1885162826 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device WHERE status = 'online'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c2ddbfb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@137f218b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1372570140 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device WHERE status = 'offline'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@137f218b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7f38d3d4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@354539201 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_alarm WHERE DATE(alarm_time) = CURRENT_DATE
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7f38d3d4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66fcad01] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1608737913 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_work_order WHERE status IN ('pending','assigned','processing')
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 20
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66fcad01]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@bf37c8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@227087946 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_device
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT id, device_code AS code, device_name AS name, device_type AS type, area_name AS area, install_address AS address, status, create_time AS createTime FROM wm_device ORDER BY id DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, code, name, type, area, address, status, createTime
+<==        Row: 5, D005, 开发区流量计-11, 流量, 开发区, 科创大道主干线, online, 2026-03-14 12:40:51
+<==        Row: 4, D004, 北区液位监测-04, 液位, 北城区, 北区高位水池, online, 2026-03-10 14:28:20
+<==        Row: 3, D003, 南水厂余氯-03, 水质, 南城区, 南水厂二级沉淀池, fault, 2026-03-06 08:05:00
+<==        Row: 2, D002, 东区流量计-02, 流量, 东城区, 东环路 18 号, offline, 2026-03-03 09:12:10
+<==        Row: 1, D001, 西门泵站-01, 压力, 西城区, 西门供水管网 A 段, online, 2026-03-01 10:20:00
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@bf37c8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5bc5cab3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1567059232 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_point p
+==> Parameters: 
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+==>  Preparing: SELECT p.id, p.point_code AS code, p.point_name AS name, d.device_name AS device, p.metric_type AS metricType, p.unit, p.upper_limit AS upper, p.lower_limit AS lower, p.enabled FROM wm_point p LEFT JOIN wm_device d ON p.device_id = d.id ORDER BY p.id DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, code, name, device, metricType, unit, upper, lower, enabled
+<==        Row: 5, P005, 开发区主线流量, 开发区流量计-11, 流量, m3/h, 160.0000, 35.0000, 1
+<==        Row: 4, P004, 北区液位, 北区液位监测-04, 液位, m, 8.0000, 2.0000, 1
+<==        Row: 3, P003, 南厂余氯, 南水厂余氯-03, 水质, mg/L, 1.2000, 0.3000, 1
+<==        Row: 2, P002, 东环流量, 东区流量计-02, 流量, m3/h, 140.0000, 25.0000, 1
+<==        Row: 1, P001, 西门主压, 西门泵站-01, 压力, MPa, 0.4800, 0.2100, 1
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5bc5cab3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@31dd47bb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1202093986 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT d.device_name AS deviceName, p.point_name AS pointName, p.metric_type AS metricType, m.metric_value AS value, p.unit, p.upper_limit AS upper, p.lower_limit AS lower, m.collect_time AS collectTime, CASE WHEN m.metric_value > p.upper_limit OR m.metric_value < p.lower_limit THEN 'abnormal' ELSE 'normal' END AS status FROM wm_monitor_data m JOIN wm_point p ON m.point_id = p.id JOIN wm_device d ON m.device_id = d.id JOIN (SELECT point_id, MAX(collect_time) AS max_time FROM wm_monitor_data GROUP BY point_id) lm ON m.point_id = lm.point_id AND m.collect_time = lm.max_time ORDER BY m.collect_time DESC
+==> Parameters: 
+<==    Columns: deviceName, pointName, metricType, value, unit, upper, lower, collectTime, status
+<==        Row: 西门泵站-01, 西门主压, 压力, 0.3340, MPa, 0.4800, 0.2100, 2026-04-13 23:55:00, normal
+<==        Row: 东区流量计-02, 东环流量, 流量, 97.8842, m3/h, 140.0000, 25.0000, 2026-04-13 23:55:00, normal
+<==        Row: 南水厂余氯-03, 南厂余氯, 水质, 1.0084, mg/L, 1.2000, 0.3000, 2026-04-13 23:55:00, normal
+<==        Row: 北区液位监测-04, 北区液位, 液位, 6.7740, m, 8.0000, 2.0000, 2026-04-13 23:55:00, normal
+<==        Row: 开发区流量计-11, 开发区主线流量, 流量, 131.2592, m3/h, 160.0000, 35.0000, 2026-04-13 23:55:00, normal
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@31dd47bb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4b419e9e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@241607079 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_monitor_data m JOIN wm_point p ON m.point_id = p.id
+==> Parameters: 
+<==    Columns: total
+<==        Row: 43200
+<==      Total: 1
+==>  Preparing: SELECT m.id, m.collect_time AS time, m.metric_value AS value, p.unit, CASE WHEN m.metric_value > p.upper_limit OR m.metric_value < p.lower_limit THEN '异常' ELSE '正常' END AS status FROM wm_monitor_data m JOIN wm_point p ON m.point_id = p.id ORDER BY m.collect_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, time, value, unit, status
+<==        Row: 43196, 2026-04-13 23:55:00, 131.2592, m3/h, 正常
+<==        Row: 43197, 2026-04-13 23:55:00, 6.7740, m, 正常
+<==        Row: 43198, 2026-04-13 23:55:00, 1.0084, mg/L, 正常
+<==        Row: 43199, 2026-04-13 23:55:00, 97.8842, m3/h, 正常
+<==        Row: 43200, 2026-04-13 23:55:00, 0.3340, MPa, 正常
+<==        Row: 43191, 2026-04-13 23:50:00, 130.9165, m3/h, 正常
+<==        Row: 43192, 2026-04-13 23:50:00, 7.0523, m, 正常
+<==        Row: 43193, 2026-04-13 23:50:00, 0.9333, mg/L, 正常
+<==        Row: 43194, 2026-04-13 23:50:00, 92.7380, m3/h, 正常
+<==        Row: 43195, 2026-04-13 23:50:00, 0.3072, MPa, 正常
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4b419e9e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40c09327] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2120187537 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_alarm a
+==> Parameters: 
+<==    Columns: total
+<==        Row: 126
+<==      Total: 1
+==>  Preparing: SELECT a.id, a.alarm_code AS code, d.device_name AS deviceName, p.point_name AS pointName, a.alarm_type AS alarmType, CASE a.alarm_level WHEN 'high' THEN '高' WHEN 'medium' THEN '中' ELSE '低' END AS level, a.alarm_content AS content, a.alarm_time AS alarmTime, CASE a.alarm_status WHEN 'pending' THEN '未处理' WHEN 'confirmed' THEN '已确认' WHEN 'processing' THEN '处理中' ELSE '已关闭' END AS status FROM wm_alarm a LEFT JOIN wm_device d ON a.device_id = d.id LEFT JOIN wm_point p ON a.point_id = p.id ORDER BY a.id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, code, deviceName, pointName, alarmType, level, content, alarmTime, status
+<==        Row: 147, A202604139020, 开发区流量计-11, null, 离线, 高, 开发区流量计-11 设备离线超过 10 分钟, 2026-04-13 15:58:18, 已关闭
+<==        Row: 146, A202604139019, 北区液位监测-04, null, 离线, 高, 北区液位监测-04 设备离线超过 10 分钟, 2026-04-13 16:58:18, 已关闭
+<==        Row: 145, A202604139018, 南水厂余氯-03, null, 离线, 高, 南水厂余氯-03 设备离线超过 10 分钟, 2026-04-13 17:58:18, 已关闭
+<==        Row: 144, A202604139017, 东区流量计-02, null, 离线, 高, 东区流量计-02 设备离线超过 10 分钟, 2026-04-13 18:58:18, 已关闭
+<==        Row: 143, A202604139016, 西门泵站-01, null, 离线, 高, 西门泵站-01 设备离线超过 10 分钟, 2026-04-13 19:58:18, 已关闭
+<==        Row: 142, A202604139015, 开发区流量计-11, null, 离线, 高, 开发区流量计-11 设备离线超过 10 分钟, 2026-04-13 20:58:18, 已关闭
+<==        Row: 141, A202604139014, 北区液位监测-04, null, 离线, 高, 北区液位监测-04 设备离线超过 10 分钟, 2026-04-13 21:58:18, 已关闭
+<==        Row: 140, A202604139013, 南水厂余氯-03, null, 离线, 高, 南水厂余氯-03 设备离线超过 10 分钟, 2026-04-13 22:58:18, 已关闭
+<==        Row: 139, A202604139012, 东区流量计-02, null, 离线, 高, 东区流量计-02 设备离线超过 10 分钟, 2026-04-13 23:58:18, 已关闭
+<==        Row: 138, A202604149011, 西门泵站-01, null, 离线, 高, 西门泵站-01 设备离线超过 10 分钟, 2026-04-14 00:58:18, 已关闭
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40c09327]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1de873cb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@252033361 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_work_order w
+==> Parameters: 
+<==    Columns: total
+<==        Row: 120
+<==      Total: 1
+==>  Preparing: SELECT w.id, w.work_order_code AS code, w.title, a.alarm_code AS sourceAlarm, u.real_name AS assignee, CASE w.status WHEN 'pending' THEN '待处理' WHEN 'assigned' THEN '已派单' WHEN 'processing' THEN '处理中' WHEN 'finished' THEN '已完成' ELSE '已关闭' END AS status, w.create_time AS createTime, w.finish_time AS finishTime FROM wm_work_order w LEFT JOIN wm_alarm a ON w.source_alarm_id = a.id LEFT JOIN sys_user u ON w.assignee_id = u.id ORDER BY w.id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, code, title, sourceAlarm, assignee, status, createTime, finishTime
+<==        Row: 120, W202603170120, 北区液位监测-04 异常处理工单, A202603170007, 监控值班员, 已关闭, 2026-03-17 08:30:00, 2026-03-17 10:15:00
+<==        Row: 119, W202603170119, 南水厂余氯-03 异常处理工单, A202603170008, 现场运维员, 已关闭, 2026-03-17 09:25:00, 2026-03-17 11:10:00
+<==        Row: 118, W202603170118, 东区流量计-02 异常处理工单, A202603170009, 监控值班员, 已关闭, 2026-03-17 10:20:00, 2026-03-17 12:05:00
+<==        Row: 117, W202603170117, 西门泵站-01 异常处理工单, A202603170010, 现场运维员, 已关闭, 2026-03-17 11:15:00, 2026-03-17 13:00:00
+<==        Row: 116, W202603180116, 开发区流量计-11 异常处理工单, A202603180011, 监控值班员, 已关闭, 2026-03-18 21:30:00, 2026-03-18 23:15:00
+<==        Row: 115, W202603180115, 北区液位监测-04 异常处理工单, A202603180012, 现场运维员, 已关闭, 2026-03-18 22:05:00, 2026-03-18 23:50:00
+<==        Row: 114, W202603180114, 南水厂余氯-03 异常处理工单, A202603180013, 监控值班员, 已关闭, 2026-03-18 22:40:00, 2026-03-19 00:25:00
+<==        Row: 113, W202603180113, 东区流量计-02 异常处理工单, A202603180014, 现场运维员, 已关闭, 2026-03-18 23:15:00, 2026-03-19 01:00:00
+<==        Row: 112, W202603180112, 西门泵站-01 异常处理工单, A202603180015, 监控值班员, 已关闭, 2026-03-18 23:50:00, 2026-03-19 01:35:00
+<==        Row: 111, W202603190111, 开发区流量计-11 异常处理工单, A202603190016, 现场运维员, 已关闭, 2026-03-19 19:30:00, 2026-03-19 21:15:00
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1de873cb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@101a2e1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@305033388 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM sys_user u
+==> Parameters: 
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT u.id, u.username, u.real_name AS name, r.role_name AS role, u.status, u.create_time AS createTime FROM sys_user u LEFT JOIN sys_role r ON u.role_id = r.id ORDER BY u.id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, username, name, role, status, createTime
+<==        Row: 3, operator, 现场运维员, 运维人员, 1, 2026-03-06 15:18:00
+<==        Row: 2, monitor, 监控值班员, 监控员, 1, 2026-03-05 09:30:00
+<==        Row: 1, admin, 系统管理员, 管理员, 1, 2026-03-01 08:00:00
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@101a2e1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3c0379a6] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1467595246 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_alarm_rule
+==> Parameters: 
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT id, rule_name AS name, rule_type AS type, metric_type AS metric, threshold_value AS threshold, enabled, remark FROM wm_alarm_rule ORDER BY id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, name, type, metric, threshold, enabled, remark
+<==        Row: 3, 离线规则, offline, 全部, 10.0000, 1, 超过 10 分钟无数据
+<==        Row: 2, 流量突变规则, mutation, 流量, 25.0000, 1, 两次采样差值大于 25
+<==        Row: 1, 压力阈值规则, threshold, 压力, 0.0000, 1, 按测点上下限判定
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3c0379a6]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@717b574] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@771150969 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM sys_log
+==> Parameters: 
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+==>  Preparing: SELECT username, operation_type AS type, operation_content AS content, operation_time AS time FROM sys_log ORDER BY id DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: username, type, content, time
+<==        Row: admin, 数据初始化, 生成工单数据 120 条, 2026-04-14 11:58:18
+<==        Row: admin, 数据初始化, 生成告警数据 126 条, 2026-04-14 11:58:18
+<==        Row: admin, 数据初始化, 生成监测数据 43200 条, 2026-04-14 11:58:18
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@717b574]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@78ac92e2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2097332368 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@78ac92e2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@713e00ef] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1830401960 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@713e00ef]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12cbeb0e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@667713975 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 2, 监控员, monitor, 监控与告警处理, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12cbeb0e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7113f41e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@839975602 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: autotest8734(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7113f41e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@477cc9b4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@445985617 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_user ( username, password, real_name, role_id, status, create_time ) VALUES ( ?, ?, ?, ?, ?, ? )
+==> Parameters: autotest8734(String), $2a$10$PS0RBiHsiGELE15s5ba.suWYo5XBigG/rDOYpA39zrRQy/8nivo6a(String), 自动化测试(String), 2(Long), 1(Integer), 2026-04-14T13:19:11.025585300(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@477cc9b4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f727641] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@990510208 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 新增用户(String), 新增用户 autotest8734(String), 2026-04-14T13:19:11.035582500(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f727641]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@689190f9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1187067554 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 4, autotest8734, $2a$10$PS0RBiHsiGELE15s5ba.suWYo5XBigG/rDOYpA39zrRQy/8nivo6a, 自动化测试, 2, 1, 2026-04-14 13:19:11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@689190f9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69cadf29] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@660596890 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 2, 监控员, monitor, 监控与告警处理, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69cadf29]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@51470260] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@233060501 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: autotest8734(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 4, autotest8734, $2a$10$PS0RBiHsiGELE15s5ba.suWYo5XBigG/rDOYpA39zrRQy/8nivo6a, 自动化测试, 2, 1, 2026-04-14 13:19:11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@51470260]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57b0a5d0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2132770057 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE sys_user SET username=?, password=?, real_name=?, role_id=?, status=?, create_time=? WHERE id=?
+==> Parameters: autotest8734(String), $2a$10$PS0RBiHsiGELE15s5ba.suWYo5XBigG/rDOYpA39zrRQy/8nivo6a(String), 自动化测试-更新(String), 2(Long), 1(Integer), 2026-04-14T13:19:11(LocalDateTime), 4(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57b0a5d0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c454228] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1688794878 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 编辑用户(String), 编辑用户 autotest8734(String), 2026-04-14T13:19:11.093231700(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c454228]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ef82d07] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@244058745 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 4, autotest8734, $2a$10$PS0RBiHsiGELE15s5ba.suWYo5XBigG/rDOYpA39zrRQy/8nivo6a, 自动化测试-更新, 2, 1, 2026-04-14 13:19:11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ef82d07]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56447da6] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2046550652 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE sys_user SET username=?, password=?, real_name=?, role_id=?, status=?, create_time=? WHERE id=?
+==> Parameters: autotest8734(String), $2a$10$3Avitg6Y70bSE16rfuVV/u0Xs4195hklxAQnpRL9DdWoEDsrl3aJy(String), 自动化测试-更新(String), 2(Long), 1(Integer), 2026-04-14T13:19:11(LocalDateTime), 4(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@56447da6]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1bb0e70a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1860960407 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 重置密码(String), 重置用户密码 ID 4(String), 2026-04-14T13:19:11.197177800(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1bb0e70a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1664d53e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@611147838 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 4, autotest8734, $2a$10$3Avitg6Y70bSE16rfuVV/u0Xs4195hklxAQnpRL9DdWoEDsrl3aJy, 自动化测试-更新, 2, 1, 2026-04-14 13:19:11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1664d53e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3d04a91d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@497352149 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: DELETE FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3d04a91d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@412fc85f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1509674278 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 删除用户(String), 删除用户ID 4(String), 2026-04-14T13:19:11.231497(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@412fc85f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@73f0d73e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1808294674 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,device_code,device_name,device_type,area_name,install_address,status,remark,create_time FROM wm_device WHERE (device_code = ?) LIMIT 1
+==> Parameters: DTEST2913(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@73f0d73e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9c9b791] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@823038739 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_device ( device_code, device_name, device_type, area_name, install_address, status, remark, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: DTEST2913(String), 自动设备(String), 压力(String), 测试区(String), 测试地址(String), online(String), auto(String), 2026-04-14T13:19:11.256070800(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9c9b791]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@638e0c46] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@643669295 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 新增设备(String), 新增设备 DTEST2913 自动设备(String), 2026-04-14T13:19:11.264197700(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@638e0c46]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e07d081] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@34257718 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,device_code,device_name,device_type,area_name,install_address,status,remark,create_time FROM wm_device WHERE id=?
+==> Parameters: 6(Long)
+<==    Columns: id, device_code, device_name, device_type, area_name, install_address, status, remark, create_time
+<==        Row: 6, DTEST2913, 自动设备, 压力, 测试区, 测试地址, online, auto, 2026-04-14 13:19:11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e07d081]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7da9e698] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1293591156 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,device_code,device_name,device_type,area_name,install_address,status,remark,create_time FROM wm_device WHERE (device_code = ?) LIMIT 1
+==> Parameters: DTEST2913(String)
+<==    Columns: id, device_code, device_name, device_type, area_name, install_address, status, remark, create_time
+<==        Row: 6, DTEST2913, 自动设备, 压力, 测试区, 测试地址, online, auto, 2026-04-14 13:19:11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7da9e698]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@646fcc34] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1447066375 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE wm_device SET device_code=?, device_name=?, device_type=?, area_name=?, install_address=?, status=?, remark=?, create_time=? WHERE id=?
+==> Parameters: DTEST2913(String), 自动设备-更新(String), 压力(String), 测试区(String), 测试地址2(String), offline(String), auto2(String), 2026-04-14T13:19:11(LocalDateTime), 6(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@646fcc34]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27b941aa] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@81862215 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 编辑设备(String), 编辑设备 DTEST2913 自动设备-更新(String), 2026-04-14T13:19:11.293003400(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27b941aa]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2262105d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@85017307 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,device_code,device_name,device_type,area_name,install_address,status,remark,create_time FROM wm_device WHERE id=?
+==> Parameters: 6(Long)
+<==    Columns: id, device_code, device_name, device_type, area_name, install_address, status, remark, create_time
+<==        Row: 6, DTEST2913, 自动设备-更新, 压力, 测试区, 测试地址2, offline, auto2, 2026-04-14 13:19:11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2262105d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a0ff830] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@92759088 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_point WHERE (device_id = ?)
+==> Parameters: 6(Long)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a0ff830]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@627cbbae] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1432398992 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: DELETE FROM wm_device WHERE id=?
+==> Parameters: 6(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@627cbbae]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d683da8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2051950688 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 删除设备(String), 删除设备 ID 6(String), 2026-04-14T13:19:11.316418500(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d683da8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@78b02549] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@401157392 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_alarm_rule ( rule_name, rule_type, metric_type, threshold_value, enabled, remark ) VALUES ( ?, ?, ?, ?, ?, ? )
+==> Parameters: auto-rule-7135(String), mutation(String), 流量(String), 12.3(Double), 1(Integer), auto(String)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@78b02549]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7a055c50] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@667235973 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 新增规则(String), 新增规则 auto-rule-7135(String), 2026-04-14T13:19:11.334738400(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7a055c50]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4484fd0a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@341790706 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,rule_name,rule_type,metric_type,threshold_value,enabled,remark FROM wm_alarm_rule WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, rule_name, rule_type, metric_type, threshold_value, enabled, remark
+<==        Row: 4, auto-rule-7135, mutation, 流量, 12.3000, 1, auto
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4484fd0a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4c3b06] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1471627722 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE wm_alarm_rule SET rule_name=?, rule_type=?, metric_type=?, threshold_value=?, enabled=?, remark=? WHERE id=?
+==> Parameters: auto-rule-7135(String), mutation(String), 流量(String), 15.5(Double), 0(Integer), auto2(String), 4(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4c3b06]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a5bcc18] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1439713886 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 编辑规则(String), 编辑规则 auto-rule-7135(String), 2026-04-14T13:19:11.364772(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a5bcc18]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@795638e3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@85313562 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,rule_name,rule_type,metric_type,threshold_value,enabled,remark FROM wm_alarm_rule WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, rule_name, rule_type, metric_type, threshold_value, enabled, remark
+<==        Row: 4, auto-rule-7135, mutation, 流量, 15.5000, 0, auto2
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@795638e3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18562107] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1351586766 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: DELETE FROM wm_alarm_rule WHERE id=?
+==> Parameters: 4(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18562107]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5553991b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2091177135 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 删除规则(String), 删除规则 ID 4(String), 2026-04-14T13:19:11.392913300(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5553991b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53113cc4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1948014268 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_alarm a WHERE a.alarm_status = CASE ? WHEN '未处理' THEN 'pending' WHEN '已确认' THEN 'confirmed' WHEN '处理中' THEN 'processing' ELSE 'closed' END
+==> Parameters: 未处理(String)
+<==    Columns: total
+<==        Row: 9
+<==      Total: 1
+==>  Preparing: SELECT a.id, a.alarm_code AS code, d.device_name AS deviceName, p.point_name AS pointName, a.alarm_type AS alarmType, CASE a.alarm_level WHEN 'high' THEN '高' WHEN 'medium' THEN '中' ELSE '低' END AS level, a.alarm_content AS content, a.alarm_time AS alarmTime, CASE a.alarm_status WHEN 'pending' THEN '未处理' WHEN 'confirmed' THEN '已确认' WHEN 'processing' THEN '处理中' ELSE '已关闭' END AS status FROM wm_alarm a LEFT JOIN wm_device d ON a.device_id = d.id LEFT JOIN wm_point p ON a.point_id = p.id WHERE a.alarm_status = CASE ? WHEN '未处理' THEN 'pending' WHEN '已确认' THEN 'confirmed' WHEN '处理中' THEN 'processing' ELSE 'closed' END ORDER BY a.id DESC LIMIT ?
+==> Parameters: 未处理(String), 1(Long)
+<==    Columns: id, code, deviceName, pointName, alarmType, level, content, alarmTime, status
+<==        Row: 131, A202604149004, 北区液位监测-04, null, 离线, 高, 北区液位监测-04 设备离线超过 10 分钟, 2026-04-14 07:58:18, 未处理
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@53113cc4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1906900c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@203267697 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,alarm_code,device_id,point_id,alarm_type,alarm_level,alarm_content,alarm_status,alarm_time,close_time FROM wm_alarm WHERE id=?
+==> Parameters: 131(Long)
+<==    Columns: id, alarm_code, device_id, point_id, alarm_type, alarm_level, alarm_content, alarm_status, alarm_time, close_time
+<==        Row: 131, A202604149004, 4, null, 离线, high, 北区液位监测-04 设备离线超过 10 分钟, pending, 2026-04-14 07:58:18, null
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1906900c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24e0987c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@155970076 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE wm_alarm SET alarm_code=?, device_id=?, alarm_type=?, alarm_level=?, alarm_content=?, alarm_status=?, alarm_time=? WHERE id=?
+==> Parameters: A202604149004(String), 4(Long), 离线(String), high(String), 北区液位监测-04 设备离线超过 10 分钟(String), confirmed(String), 2026-04-14T07:58:18(LocalDateTime), 131(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24e0987c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@34a01138] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1975442301 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 确认告警(String), 确认告警 ID 131(String), 2026-04-14T13:19:11.431734100(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@34a01138]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7710a6ba] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1357614929 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_work_order w WHERE w.status = CASE ? WHEN '待处理' THEN 'pending' WHEN '已派单' THEN 'assigned' WHEN '处理中' THEN 'processing' WHEN '已完成' THEN 'finished' ELSE 'closed' END
+==> Parameters: 已派单(String)
+<==    Columns: total
+<==        Row: 9
+<==      Total: 1
+==>  Preparing: SELECT w.id, w.work_order_code AS code, w.title, a.alarm_code AS sourceAlarm, u.real_name AS assignee, CASE w.status WHEN 'pending' THEN '待处理' WHEN 'assigned' THEN '已派单' WHEN 'processing' THEN '处理中' WHEN 'finished' THEN '已完成' ELSE '已关闭' END AS status, w.create_time AS createTime, w.finish_time AS finishTime FROM wm_work_order w LEFT JOIN wm_alarm a ON w.source_alarm_id = a.id LEFT JOIN sys_user u ON w.assignee_id = u.id WHERE w.status = CASE ? WHEN '待处理' THEN 'pending' WHEN '已派单' THEN 'assigned' WHEN '处理中' THEN 'processing' WHEN '已完成' THEN 'finished' ELSE 'closed' END ORDER BY w.id DESC LIMIT ?
+==> Parameters: 已派单(String), 1(Long)
+<==    Columns: id, code, title, sourceAlarm, assignee, status, createTime, finishTime
+<==        Row: 19, W202604130019, 东区流量计-02 异常处理工单, A202604130102, 现场运维员, 已派单, 2026-04-13 21:25:00, null
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7710a6ba]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5513263] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1119873268 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,work_order_code,source_alarm_id,title,content,assignee_id,status,handle_result,create_time,finish_time FROM wm_work_order WHERE id=?
+==> Parameters: 19(Long)
+<==    Columns: id, work_order_code, source_alarm_id, title, content, assignee_id, status, handle_result, create_time, finish_time
+<==        Row: 19, W202604130019, 5, 东区流量计-02 异常处理工单, <<BLOB>>, 3, assigned, <<BLOB>>, 2026-04-13 21:25:00, null
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5513263]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d2ad870] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@828770400 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE wm_work_order SET work_order_code=?, source_alarm_id=?, title=?, content=?, assignee_id=?, status=?, create_time=? WHERE id=?
+==> Parameters: W202604130019(String), 5(Long), 东区流量计-02 异常处理工单(String), 请核查 东区流量计-02 对应告警并反馈处理结果。(String), 3(Long), processing(String), 2026-04-13T21:25(LocalDateTime), 19(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d2ad870]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66462f97] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1292141175 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,alarm_code,device_id,point_id,alarm_type,alarm_level,alarm_content,alarm_status,alarm_time,close_time FROM wm_alarm WHERE id=?
+==> Parameters: 5(Long)
+<==    Columns: id, alarm_code, device_id, point_id, alarm_type, alarm_level, alarm_content, alarm_status, alarm_time, close_time
+<==        Row: 5, A202604130102, 2, 2, 低于下限, medium, 东环流量低于下限，当前值 -0.8828 m3/h, pending, 2026-04-13 21:10:00, null
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66462f97]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@637f0533] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@882029660 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE wm_alarm SET alarm_code=?, device_id=?, point_id=?, alarm_type=?, alarm_level=?, alarm_content=?, alarm_status=?, alarm_time=? WHERE id=?
+==> Parameters: A202604130102(String), 2(Long), 2(Long), 低于下限(String), medium(String), 东环流量低于下限，当前值 -0.8828 m3/h(String), processing(String), 2026-04-13T21:10(LocalDateTime), 5(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@637f0533]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14b05fdf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@268273383 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 工单接单(String), 工单 19 已接单(String), 2026-04-14T13:19:11.493611900(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14b05fdf]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1a7601bf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1497039091 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,work_order_code,source_alarm_id,title,content,assignee_id,status,handle_result,create_time,finish_time FROM wm_work_order WHERE id=?
+==> Parameters: 19(Long)
+<==    Columns: id, work_order_code, source_alarm_id, title, content, assignee_id, status, handle_result, create_time, finish_time
+<==        Row: 19, W202604130019, 5, 东区流量计-02 异常处理工单, <<BLOB>>, 3, processing, <<BLOB>>, 2026-04-13 21:25:00, null
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1a7601bf]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5498ccee] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2118730811 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE wm_work_order SET work_order_code=?, source_alarm_id=?, title=?, content=?, assignee_id=?, status=?, handle_result=?, create_time=?, finish_time=? WHERE id=?
+==> Parameters: W202604130019(String), 5(Long), 东区流量计-02 异常处理工单(String), 请核查 东区流量计-02 对应告警并反馈处理结果。(String), 3(Long), finished(String), 联调自动完成(String), 2026-04-13T21:25(LocalDateTime), 2026-04-14T13:19:11.498416(LocalDateTime), 19(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5498ccee]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a9393d9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2029968857 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,alarm_code,device_id,point_id,alarm_type,alarm_level,alarm_content,alarm_status,alarm_time,close_time FROM wm_alarm WHERE id=?
+==> Parameters: 5(Long)
+<==    Columns: id, alarm_code, device_id, point_id, alarm_type, alarm_level, alarm_content, alarm_status, alarm_time, close_time
+<==        Row: 5, A202604130102, 2, 2, 低于下限, medium, 东环流量低于下限，当前值 -0.8828 m3/h, processing, 2026-04-13 21:10:00, null
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a9393d9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14f2804b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1644811351 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: UPDATE wm_alarm SET alarm_code=?, device_id=?, point_id=?, alarm_type=?, alarm_level=?, alarm_content=?, alarm_status=?, alarm_time=? WHERE id=?
+==> Parameters: A202604130102(String), 2(Long), 2(Long), 低于下限(String), medium(String), 东环流量低于下限，当前值 -0.8828 m3/h(String), confirmed(String), 2026-04-13T21:10(LocalDateTime), 5(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@14f2804b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@31db7f07] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1334310867 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 完成工单(String), 工单 19 已完成(String), 2026-04-14T13:19:11.523357300(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@31db7f07]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38dd14a5] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@778177716 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38dd14a5]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e9d12c1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@506810251 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e9d12c1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7b00bea1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2020009871 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: monitor(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 2, monitor, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 监控值班员, 2, 1, 2026-03-05 09:30:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7b00bea1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@565e4296] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@685054794 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 2, 监控员, monitor, 监控与告警处理, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@565e4296]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@716083a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@185306766 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: operator(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 3, operator, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 现场运维员, 3, 1, 2026-03-06 15:18:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@716083a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@634f6035] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1412428734 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 3, 运维人员, operator, 工单执行, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@634f6035]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@11d8a49] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1656028723 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@11d8a49]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@177e9217] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2061245811 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@177e9217]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e3983b3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2063116918 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e3983b3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@575de4e3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1977340320 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@575de4e3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12bb164b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@680678368 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12bb164b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@617a268f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@733572517 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device WHERE status = 'online'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@617a268f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@79dd66b1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1227061595 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_device WHERE status = 'offline'
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@79dd66b1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49ca77e2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1538291844 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_alarm WHERE DATE(alarm_time) = CURRENT_DATE
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49ca77e2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f8638af] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@99166682 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) FROM wm_work_order WHERE status IN ('pending','assigned','processing')
+==> Parameters: 
+<==    Columns: COUNT(*)
+<==        Row: 19
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f8638af]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62072daf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1632830696 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(alarm_time, '%m-%d') AS date, COUNT(*) AS total FROM wm_alarm WHERE alarm_time >= DATE_SUB(CURRENT_DATE, INTERVAL 6 DAY) GROUP BY DATE(alarm_time) ORDER BY DATE(alarm_time)
+==> Parameters: 
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62072daf]
+2026-04-14T13:23:03.214+08:00 ERROR 17800 --- [water-monitor-server] [nio-8080-exec-3] c.w.m.common.GlobalExceptionHandler      : Unhandled exception
+
+org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'water_monitor.wm_alarm.alarm_time' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+### The error may exist in com/water/monitor/dashboard/DashboardMapper.java (best guess)
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT DATE_FORMAT(alarm_time, '%m-%d') AS date, COUNT(*) AS total FROM wm_alarm WHERE alarm_time >= DATE_SUB(CURRENT_DATE, INTERVAL 6 DAY) GROUP BY DATE(alarm_time) ORDER BY DATE(alarm_time)
+### Cause: java.sql.SQLSyntaxErrorException: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'water_monitor.wm_alarm.alarm_time' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+; bad SQL grammar []
+	at org.springframework.jdbc.support.SQLExceptionSubclassTranslator.doTranslate(SQLExceptionSubclassTranslator.java:103) ~[spring-jdbc-6.1.13.jar!/:6.1.13]
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107) ~[spring-jdbc-6.1.13.jar!/:6.1.13]
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:116) ~[spring-jdbc-6.1.13.jar!/:6.1.13]
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:92) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:439) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	at jdk.proxy2/jdk.proxy2.$Proxy72.selectList(Unknown Source) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:224) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.executeForMany(MybatisMapperMethod.java:164) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:77) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:152) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at jdk.proxy2/jdk.proxy2.$Proxy89.alarmTrend(Unknown Source) ~[na:na]
+	at com.water.monitor.dashboard.DashboardService.alarmTrend(DashboardService.java:44) ~[!/:0.0.1-SNAPSHOT]
+	at com.water.monitor.dashboard.DashboardController.alarmTrend(DashboardController.java:25) ~[!/:0.0.1-SNAPSHOT]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:842) ~[na:na]
+Caused by: java.sql.SQLSyntaxErrorException: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'water_monitor.wm_alarm.alarm_time' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44) ~[HikariCP-5.1.0.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java) ~[HikariCP-5.1.0.jar!/:na]
+	at jdk.internal.reflect.GeneratedMethodAccessor14.invoke(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:58) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.proxy3/jdk.proxy3.$Proxy105.execute(Unknown Source) ~[na:na]
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.internal.reflect.GeneratedMethodAccessor13.invoke(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:61) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.proxy2/jdk.proxy2.$Proxy103.query(Unknown Source) ~[na:na]
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor.intercept(MybatisPlusInterceptor.java:81) ~[mybatis-plus-extension-3.5.7.jar!/:3.5.7]
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.proxy2/jdk.proxy2.$Proxy102.query(Unknown Source) ~[na:na]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.internal.reflect.GeneratedMethodAccessor30.invoke(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:425) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	... 59 common frames omitted
+
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49c583fd] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@891915834 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49c583fd]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5301b8ad] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@910033755 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5301b8ad]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2553d342] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@993855069 wrapping com.mysql.cj.jdbc.ConnectionImpl@20caa544] will not be managed by Spring
+==>  Preparing: SELECT DATE_FORMAT(alarm_time, '%m-%d') AS date, COUNT(*) AS total FROM wm_alarm WHERE alarm_time >= DATE_SUB(CURRENT_DATE, INTERVAL 6 DAY) GROUP BY DATE(alarm_time) ORDER BY DATE(alarm_time)
+==> Parameters: 
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2553d342]
+2026-04-14T13:23:15.557+08:00 ERROR 17800 --- [water-monitor-server] [nio-8080-exec-5] c.w.m.common.GlobalExceptionHandler      : Unhandled exception
+
+org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'water_monitor.wm_alarm.alarm_time' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+### The error may exist in com/water/monitor/dashboard/DashboardMapper.java (best guess)
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT DATE_FORMAT(alarm_time, '%m-%d') AS date, COUNT(*) AS total FROM wm_alarm WHERE alarm_time >= DATE_SUB(CURRENT_DATE, INTERVAL 6 DAY) GROUP BY DATE(alarm_time) ORDER BY DATE(alarm_time)
+### Cause: java.sql.SQLSyntaxErrorException: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'water_monitor.wm_alarm.alarm_time' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+; bad SQL grammar []
+	at org.springframework.jdbc.support.SQLExceptionSubclassTranslator.doTranslate(SQLExceptionSubclassTranslator.java:103) ~[spring-jdbc-6.1.13.jar!/:6.1.13]
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107) ~[spring-jdbc-6.1.13.jar!/:6.1.13]
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:116) ~[spring-jdbc-6.1.13.jar!/:6.1.13]
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:92) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:439) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	at jdk.proxy2/jdk.proxy2.$Proxy72.selectList(Unknown Source) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:224) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.executeForMany(MybatisMapperMethod.java:164) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:77) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:152) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89) ~[mybatis-plus-core-3.5.7.jar!/:3.5.7]
+	at jdk.proxy2/jdk.proxy2.$Proxy89.alarmTrend(Unknown Source) ~[na:na]
+	at com.water.monitor.dashboard.DashboardService.alarmTrend(DashboardService.java:44) ~[!/:0.0.1-SNAPSHOT]
+	at com.water.monitor.dashboard.DashboardController.alarmTrend(DashboardController.java:25) ~[!/:0.0.1-SNAPSHOT]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.13.jar!/:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar!/:6.1.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.30.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:842) ~[na:na]
+Caused by: java.sql.SQLSyntaxErrorException: Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'water_monitor.wm_alarm.alarm_time' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354) ~[mysql-connector-j-8.3.0.jar!/:8.3.0]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44) ~[HikariCP-5.1.0.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java) ~[HikariCP-5.1.0.jar!/:na]
+	at jdk.internal.reflect.GeneratedMethodAccessor14.invoke(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:58) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.proxy3/jdk.proxy3.$Proxy105.execute(Unknown Source) ~[na:na]
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.internal.reflect.GeneratedMethodAccessor13.invoke(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:61) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.proxy2/jdk.proxy2.$Proxy103.query(Unknown Source) ~[na:na]
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor.intercept(MybatisPlusInterceptor.java:81) ~[mybatis-plus-extension-3.5.7.jar!/:3.5.7]
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.proxy2/jdk.proxy2.$Proxy102.query(Unknown Source) ~[na:na]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142) ~[mybatis-3.5.16.jar!/:3.5.16]
+	at jdk.internal.reflect.GeneratedMethodAccessor30.invoke(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:425) ~[mybatis-spring-3.0.3.jar!/:3.0.3]
+	... 59 common frames omitted
+

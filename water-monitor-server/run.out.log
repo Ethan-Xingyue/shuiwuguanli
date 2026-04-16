@@ -1,0 +1,524 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-04-14T15:10:29.331+08:00  INFO 18824 --- [water-monitor-server] [           main] c.water.monitor.WaterMonitorApplication  : Starting WaterMonitorApplication v0.0.1-SNAPSHOT using Java 17.0.12 with PID 18824 (C:\Users\36018\Desktop\新建文件夹\water-monitor-server\target\water-monitor-server-0.0.1-SNAPSHOT.jar started by 36018 in C:\Users\36018\Desktop\新建文件夹\water-monitor-server)
+2026-04-14T15:10:29.339+08:00  INFO 18824 --- [water-monitor-server] [           main] c.water.monitor.WaterMonitorApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:10:31.321+08:00  INFO 18824 --- [water-monitor-server] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-04-14T15:10:31.348+08:00  INFO 18824 --- [water-monitor-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:10:31.349+08:00  INFO 18824 --- [water-monitor-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-04-14T15:10:31.391+08:00  INFO 18824 --- [water-monitor-server] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:10:31.407+08:00  INFO 18824 --- [water-monitor-server] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1937 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /192.168.10.197 network interface 
+Get network interface info: name:wlan2 (Intel(R) Wi-Fi 6 AX201 160MHz)
+Initialization Sequence datacenterId:28 workerId:13
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.7 
+2026-04-14T15:10:33.631+08:00  INFO 18824 --- [water-monitor-server] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-04-14T15:10:33.647+08:00  INFO 18824 --- [water-monitor-server] [           main] c.water.monitor.WaterMonitorApplication  : Started WaterMonitorApplication in 5.032 seconds (process running for 5.719)
+2026-04-14T15:10:36.185+08:00  INFO 18824 --- [water-monitor-server] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:10:36.185+08:00  INFO 18824 --- [water-monitor-server] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:10:36.185+08:00  INFO 18824 --- [water-monitor-server] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f65995d] was not registered for synchronization because synchronization is not active
+2026-04-14T15:11:10.393+08:00  INFO 18824 --- [water-monitor-server] [nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-14T15:11:10.786+08:00  INFO 18824 --- [water-monitor-server] [nio-8080-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4fcd9447
+2026-04-14T15:11:10.789+08:00  INFO 18824 --- [water-monitor-server] [nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@1360247380 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f65995d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40e29824] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@937294238 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40e29824]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d093a9b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1331972486 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d093a9b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57e373a2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1883523741 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_work_order w
+==> Parameters: 
+<==    Columns: total
+<==        Row: 120
+<==      Total: 1
+==>  Preparing: SELECT w.id, w.work_order_code AS code, w.title, a.alarm_code AS sourceAlarm, u.real_name AS assignee, CASE w.status WHEN 'pending' THEN '待处理' WHEN 'assigned' THEN '已派单' WHEN 'processing' THEN '处理中' WHEN 'finished' THEN '已完成' ELSE '已关闭' END AS status, w.create_time AS createTime, w.finish_time AS finishTime FROM wm_work_order w LEFT JOIN wm_alarm a ON w.source_alarm_id = a.id LEFT JOIN sys_user u ON w.assignee_id = u.id ORDER BY w.id DESC LIMIT ?
+==> Parameters: 1(Long)
+<==    Columns: id, code, title, sourceAlarm, assignee, status, createTime, finishTime
+<==        Row: 120, W202603170120, 北区液位监测-04 异常处理工单, A202603170007, 监控值班员, 已关闭, 2026-03-17 08:30:00, 2026-03-17 10:15:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57e373a2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24b2f16a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@491578840 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,work_order_code,source_alarm_id,title,content,assignee_id,status,handle_result,create_time,finish_time FROM wm_work_order WHERE id=?
+==> Parameters: 120(Long)
+<==    Columns: id, work_order_code, source_alarm_id, title, content, assignee_id, status, handle_result, create_time, finish_time
+<==        Row: 120, W202603170120, 100, 北区液位监测-04 异常处理工单, <<BLOB>>, 2, closed, <<BLOB>>, 2026-03-17 08:30:00, 2026-03-17 10:15:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24b2f16a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a9e4893] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1346900258 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: UPDATE wm_work_order SET work_order_code=?, source_alarm_id=?, title=?, content=?, assignee_id=?, status=?, handle_result=?, create_time=?, finish_time=? WHERE id=?
+==> Parameters: W202603170120(String), 100(Long), 北区液位监测-04 异常处理工单(String), 请核查 北区液位监测-04 对应告警并反馈处理结果。(String), 2(Long), closed(String), 已处理并回填结果(String), 2026-03-17T08:30(LocalDateTime), 2026-03-17T10:15(LocalDateTime), 120(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a9e4893]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57d82155] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1921881155 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,alarm_code,device_id,point_id,alarm_type,alarm_level,alarm_content,alarm_status,alarm_time,close_time FROM wm_alarm WHERE id=?
+==> Parameters: 100(Long)
+<==    Columns: id, alarm_code, device_id, point_id, alarm_type, alarm_level, alarm_content, alarm_status, alarm_time, close_time
+<==        Row: 100, A202603170007, 4, 4, 低于下限, medium, 北区液位低于下限，当前值 -0.0187 m, closed, 2026-03-17 08:15:00, 2026-03-17 10:15:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57d82155]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ae94012] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1814893715 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: UPDATE wm_alarm SET alarm_code=?, device_id=?, point_id=?, alarm_type=?, alarm_level=?, alarm_content=?, alarm_status=?, alarm_time=?, close_time=? WHERE id=?
+==> Parameters: A202603170007(String), 4(Long), 4(Long), 低于下限(String), medium(String), 北区液位低于下限，当前值 -0.0187 m(String), closed(String), 2026-03-17T08:15(LocalDateTime), 2026-04-14T15:11:11.547106400(LocalDateTime), 100(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ae94012]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@319ffa] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1662059353 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT username FROM sys_user WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: username
+<==        Row: admin
+<==        Row: monitor
+<==        Row: operator
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@319ffa]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@26ca2ca4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1262492366 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_notification ( username, notice_type, title, content, biz_type, biz_id, read_flag, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: admin(String), workorder(String), 工单已关闭(String), 工单 W202603170120 已关闭(String), workorder(String), 120(Long), 0(Integer), 2026-04-14T15:11:11.562112100(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@26ca2ca4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5dd3fb17] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1278353507 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5dd3fb17]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@200e641b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@303283921 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_notification ( username, notice_type, title, content, biz_type, biz_id, read_flag, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: monitor(String), workorder(String), 工单已关闭(String), 工单 W202603170120 已关闭(String), workorder(String), 120(Long), 0(Integer), 2026-04-14T15:11:11.581849200(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@200e641b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5d635f06] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1376360269 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: monitor(String), 0(Integer)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5d635f06]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2a613fad] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@145286663 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_notification ( username, notice_type, title, content, biz_type, biz_id, read_flag, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: operator(String), workorder(String), 工单已关闭(String), 工单 W202603170120 已关闭(String), workorder(String), 120(Long), 0(Integer), 2026-04-14T15:11:11.597365600(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2a613fad]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24d8afd0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@365580236 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: operator(String), 0(Integer)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24d8afd0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7383fdef] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1608891949 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 关闭工单(String), 工单 120 已关闭(String), 2026-04-14T15:11:11.611369400(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7383fdef]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2a4de7e4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2116180488 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2a4de7e4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@21678703] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1111900322 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_notification WHERE (username = ?)
+==> Parameters: admin(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT id,username,notice_type,title,content,biz_type,biz_id,read_flag,create_time FROM wm_notification WHERE (username = ?) ORDER BY id DESC LIMIT ?
+==> Parameters: admin(String), 5(Long)
+<==    Columns: id, username, notice_type, title, content, biz_type, biz_id, read_flag, create_time
+<==        Row: 1, admin, workorder, 工单已关闭, 工单 W202603170120 已关闭, workorder, 120, 0, 2026-04-14 15:11:12
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@21678703]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@83bb4e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@539667310 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_notification WHERE (username = ?)
+==> Parameters: admin(String)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+==>  Preparing: SELECT id,username,notice_type,title,content,biz_type,biz_id,read_flag,create_time FROM wm_notification WHERE (username = ?) ORDER BY id DESC LIMIT ?
+==> Parameters: admin(String), 1(Long)
+<==    Columns: id, username, notice_type, title, content, biz_type, biz_id, read_flag, create_time
+<==        Row: 1, admin, workorder, 工单已关闭, 工单 W202603170120 已关闭, workorder, 120, 0, 2026-04-14 15:11:12
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@83bb4e]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9]
+JDBC Connection [HikariProxyConnection@575442442 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will be managed by Spring
+==>  Preparing: SELECT id,username,notice_type,title,content,biz_type,biz_id,read_flag,create_time FROM wm_notification WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, notice_type, title, content, biz_type, biz_id, read_flag, create_time
+<==        Row: 1, admin, workorder, 工单已关闭, 工单 W202603170120 已关闭, workorder, 120, 0, 2026-04-14 15:11:12
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9] from current transaction
+==>  Preparing: UPDATE wm_notification SET username=?, notice_type=?, title=?, content=?, biz_type=?, biz_id=?, read_flag=?, create_time=? WHERE id=?
+==> Parameters: admin(String), workorder(String), 工单已关闭(String), 工单 W202603170120 已关闭(String), workorder(String), 120(Long), 1(Integer), 2026-04-14T15:11:12(LocalDateTime), 1(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@476063e9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7228f94d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@633507621 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7228f94d]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72de6a12]
+JDBC Connection [HikariProxyConnection@1157663543 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will be managed by Spring
+==>  Preparing: UPDATE wm_notification SET read_flag=? WHERE (username = ? AND read_flag = ?)
+==> Parameters: 1(Integer), admin(String), 0(Integer)
+<==    Updates: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72de6a12]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72de6a12] from current transaction
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72de6a12]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72de6a12]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72de6a12]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@72de6a12]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@457c5fd7] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@780690206 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@457c5fd7]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a2b2d8e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@507998852 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a2b2d8e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f56a7cb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@211991282 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f56a7cb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5bef40a2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@335135765 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM wm_work_order w
+==> Parameters: 
+<==    Columns: total
+<==        Row: 120
+<==      Total: 1
+==>  Preparing: SELECT w.id, w.work_order_code AS code, w.title, a.alarm_code AS sourceAlarm, u.real_name AS assignee, CASE w.status WHEN 'pending' THEN '待处理' WHEN 'assigned' THEN '已派单' WHEN 'processing' THEN '处理中' WHEN 'finished' THEN '已完成' ELSE '已关闭' END AS status, w.create_time AS createTime, w.finish_time AS finishTime FROM wm_work_order w LEFT JOIN wm_alarm a ON w.source_alarm_id = a.id LEFT JOIN sys_user u ON w.assignee_id = u.id ORDER BY w.id DESC LIMIT ?
+==> Parameters: 1(Long)
+<==    Columns: id, code, title, sourceAlarm, assignee, status, createTime, finishTime
+<==        Row: 120, W202603170120, 北区液位监测-04 异常处理工单, A202603170007, 监控值班员, 已关闭, 2026-03-17 08:30:00, 2026-03-17 10:15:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5bef40a2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59c0afb6] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2124185678 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,work_order_code,source_alarm_id,title,content,assignee_id,status,handle_result,create_time,finish_time FROM wm_work_order WHERE id=?
+==> Parameters: 120(Long)
+<==    Columns: id, work_order_code, source_alarm_id, title, content, assignee_id, status, handle_result, create_time, finish_time
+<==        Row: 120, W202603170120, 100, 北区液位监测-04 异常处理工单, <<BLOB>>, 2, closed, <<BLOB>>, 2026-03-17 08:30:00, 2026-03-17 10:15:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59c0afb6]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@199dde88] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1531407325 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: UPDATE wm_work_order SET work_order_code=?, source_alarm_id=?, title=?, content=?, assignee_id=?, status=?, handle_result=?, create_time=?, finish_time=? WHERE id=?
+==> Parameters: W202603170120(String), 100(Long), 北区液位监测-04 异常处理工单(String), 请核查 北区液位监测-04 对应告警并反馈处理结果。(String), 2(Long), closed(String), 已处理并回填结果(String), 2026-03-17T08:30(LocalDateTime), 2026-03-17T10:15(LocalDateTime), 120(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@199dde88]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a3d4af7] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@523875001 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,alarm_code,device_id,point_id,alarm_type,alarm_level,alarm_content,alarm_status,alarm_time,close_time FROM wm_alarm WHERE id=?
+==> Parameters: 100(Long)
+<==    Columns: id, alarm_code, device_id, point_id, alarm_type, alarm_level, alarm_content, alarm_status, alarm_time, close_time
+<==        Row: 100, A202603170007, 4, 4, 低于下限, medium, 北区液位低于下限，当前值 -0.0187 m, closed, 2026-03-17 08:15:00, 2026-04-14 15:11:12
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a3d4af7]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f15fc87] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1397302896 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: UPDATE wm_alarm SET alarm_code=?, device_id=?, point_id=?, alarm_type=?, alarm_level=?, alarm_content=?, alarm_status=?, alarm_time=?, close_time=? WHERE id=?
+==> Parameters: A202603170007(String), 4(Long), 4(Long), 低于下限(String), medium(String), 北区液位低于下限，当前值 -0.0187 m(String), closed(String), 2026-03-17T08:15(LocalDateTime), 2026-04-14T15:11:28.832693400(LocalDateTime), 100(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f15fc87]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67286256] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1879648542 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT username FROM sys_user WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: username
+<==        Row: admin
+<==        Row: monitor
+<==        Row: operator
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67286256]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@17726adb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@560831022 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_notification ( username, notice_type, title, content, biz_type, biz_id, read_flag, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: admin(String), workorder(String), 工单已关闭(String), 工单 W202603170120 已关闭(String), workorder(String), 120(Long), 0(Integer), 2026-04-14T15:11:28.844732400(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@17726adb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5f534036] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@906922080 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: admin(String), 0(Integer)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5f534036]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67f6ab1f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@463712021 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_notification ( username, notice_type, title, content, biz_type, biz_id, read_flag, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: monitor(String), workorder(String), 工单已关闭(String), 工单 W202603170120 已关闭(String), workorder(String), 120(Long), 0(Integer), 2026-04-14T15:11:28.858255800(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67f6ab1f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54273a1d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1392180363 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: monitor(String), 0(Integer)
+<==    Columns: total
+<==        Row: 2
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@54273a1d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@31373d7f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1546456726 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO wm_notification ( username, notice_type, title, content, biz_type, biz_id, read_flag, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: operator(String), workorder(String), 工单已关闭(String), 工单 W202603170120 已关闭(String), workorder(String), 120(Long), 0(Integer), 2026-04-14T15:11:28.871774500(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@31373d7f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e752430] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@713185710 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM wm_notification WHERE (username = ? AND read_flag = ?)
+==> Parameters: operator(String), 0(Integer)
+<==    Columns: total
+<==        Row: 2
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e752430]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71abaf57] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@648561142 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_log ( username, operation_type, operation_content, operation_time ) VALUES ( ?, ?, ?, ? )
+==> Parameters: admin(String), 关闭工单(String), 工单 120 已关闭(String), 2026-04-14T15:11:28.884705600(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71abaf57]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ba19aff] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1701214715 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ba19aff]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@245b73c0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1137337302 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@245b73c0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d7f4908] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1717417389 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d7f4908]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d4d9152] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@452836602 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1d4d9152]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c568e52] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@298988193 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c568e52]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d873427] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@358290395 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d873427]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e297050] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1534991945 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6e297050]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44839c80] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1636687792 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44839c80]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@51e75000] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1595978828 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@51e75000]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e1dbe77] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1972472548 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e1dbe77]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@648c5df5] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1783349012 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@648c5df5]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b76b52f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@764618305 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b76b52f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@658258e0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1799727648 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,role_id,status,create_time FROM sys_user WHERE (username = ?) LIMIT 1
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, role_id, status, create_time
+<==        Row: 1, admin, $2b$12$hckqDUW9a/81hxdjxi4s6.LTHZ3TYiiXoYcX9sRLbKhahlS7sqkza, 系统管理员, 1, 1, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@658258e0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2a78a01b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1565173996 wrapping com.mysql.cj.jdbc.ConnectionImpl@4fcd9447] will not be managed by Spring
+==>  Preparing: SELECT id,role_name,role_code,remark,create_time FROM sys_role WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, role_name, role_code, remark, create_time
+<==        Row: 1, 管理员, admin, 系统全量权限, 2026-03-01 08:00:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2a78a01b]

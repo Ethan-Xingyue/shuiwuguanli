@@ -1,0 +1,4 @@
+BRAINSTORM_DIR=C:\Users\36018\Desktop\新建文件夹\water-monitor-web\.superpowers\brainstorm\308-1776094810
+BRAINSTORM_HOST=127.0.0.1
+BRAINSTORM_URL_HOST=localhost
+BRAINSTORM_OWNER_PID=308

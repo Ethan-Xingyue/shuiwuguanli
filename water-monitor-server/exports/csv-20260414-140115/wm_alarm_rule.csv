@@ -1,0 +1,4 @@
+﻿id,rule_name,rule_type,metric_type,threshold_value,enabled,remark
+1,ѹ����ֵ����,threshold,ѹ��,0.0000,1,������������ж�
+2,����ͻ�����,mutation,����,25.0000,1,���β�����ֵ���� 25
+3,���߹���,offline,ȫ��,10.0000,1,���� 10 ����������
