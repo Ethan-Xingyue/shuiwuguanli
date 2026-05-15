@@ -1,57 +1,100 @@
 <template>
   <div class="login-page">
-    <section class="visual-side" aria-label="品牌视觉区">
-      <img
-        class="hero-image"
-        src="https://images.unsplash.com/photo-1573164574511-73c773193279?auto=format&fit=crop&w=1680&q=80"
-        alt="自然光环境中讨论业务数据的多元化团队"
-        loading="lazy"
-      />
-      <div class="visual-mask"></div>
-      <div class="visual-content">
-        <div class="visual-badge">AquaFlow Analytics</div>
-        <h1>城市水务异常监测平台</h1>
-        <p>接入实时后端接口，支持监测、告警与工单闭环联调。</p>
-        <ul>
-          <li>实时态势、异常趋势与处理进度同屏观察</li>
-          <li>按角色动态呈现菜单与操作入口</li>
-          <li>设备、测点、告警、工单全流程页面联动</li>
+    <AuroraBackground />
+    <BubbleField :count="16" />
+
+    <header class="login-nav">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M12 2 4.5 9.5a7.5 7.5 0 1 0 15 0L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M8 14a4 4 0 0 0 8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">AquaFlow</span>
+      </div>
+      <span class="caption">城市水务异常监测平台 · v2.0</span>
+    </header>
+
+    <main class="login-grid">
+      <section class="hero">
+        <span class="eyebrow">Realtime · Anomaly · Workflow</span>
+        <h1 class="display-xl">
+          一屏掌握<br />
+          <span class="gradient-text">城市水网的脉搏</span>
+        </h1>
+        <p class="hero-sub">
+          实时态势、异常告警与工单闭环 —— 设备、测点、运维三层联动，
+          为水务运行中心提供从感知到处置的全链路洞察。
+        </p>
+        <ul class="hero-marks">
+          <li><span class="dot dot--ok" /> 设备在线率与区域分布</li>
+          <li><span class="dot dot--info" /> 告警趋势与突变识别</li>
+          <li><span class="dot dot--warn" /> 工单分派与闭环跟踪</li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section class="form-side">
-      <div class="form-card">
-        <h2>登录系统</h2>
-        <p>请输入账号密码访问实时数据</p>
+      <section class="form-side">
+        <div class="form-card">
+          <div class="form-card__header">
+            <span class="eyebrow">Sign In</span>
+            <h2>登录系统</h2>
+            <p>输入账号密码访问实时数据，或点击下方角色一键体验</p>
+          </div>
 
-        <el-form ref="formRef" :model="form" :rules="rules" @keyup.enter="handleLogin">
-          <el-form-item prop="username">
-            <el-input v-model="form.username" size="large" placeholder="用户名" clearable />
-          </el-form-item>
-          <el-form-item prop="password">
-            <el-input
-              v-model="form.password"
-              size="large"
-              show-password
-              placeholder="密码"
-              clearable
-            />
-          </el-form-item>
+          <el-form ref="formRef" :model="form" :rules="rules" @keyup.enter="handleLogin">
+            <el-form-item prop="username">
+              <el-input
+                v-model="form.username"
+                size="large"
+                placeholder="用户名"
+                clearable
+                autocomplete="username"
+              />
+            </el-form-item>
+            <el-form-item prop="password">
+              <el-input
+                v-model="form.password"
+                size="large"
+                show-password
+                placeholder="密码"
+                clearable
+                autocomplete="current-password"
+              />
+            </el-form-item>
 
-          <el-button type="primary" size="large" class="login-btn" :loading="loading" @click="handleLogin">
-            登录
-          </el-button>
-        </el-form>
+            <el-button type="primary" size="large" class="login-btn" :loading="loading" @click="handleLogin">
+              登录
+              <span class="arrow">→</span>
+            </el-button>
+          </el-form>
 
-        <div class="demo-box">
-          <h3>默认账号</h3>
-          <p><strong>admin / admin123</strong>（管理员）</p>
-          <p><strong>monitor / admin123</strong>（监控员）</p>
-          <p><strong>operator / admin123</strong>（运维人员）</p>
+          <div class="role-divider"><span>体验账号</span></div>
+
+          <div class="role-grid">
+            <button
+              v-for="r in roles"
+              :key="r.username"
+              type="button"
+              class="role-chip"
+              :class="{ active: form.username === r.username }"
+              @click="fillRole(r)"
+            >
+              <span class="role-chip__row">
+                <strong>{{ r.label }}</strong>
+                <span class="role-chip__user">{{ r.username }}</span>
+              </span>
+              <span class="role-chip__hint">{{ r.hint }}</span>
+            </button>
+          </div>
+
+          <div class="form-card__foot">
+            <span class="caption">默认密码 admin123</span>
+            <span class="status-dot"><span class="dot dot--ok" /> Mock 模式 · 数据为示例</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   </div>
 </template>
 
@@ -60,6 +103,8 @@ import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
 import { useUserStore } from '../../store/user';
+import AuroraBackground from '../../components/AuroraBackground.vue';
+import BubbleField from '../../components/BubbleField.vue';
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -71,20 +116,26 @@ const form = reactive({
   password: 'admin123',
 });
 
+const roles = [
+  { username: 'admin', password: 'admin123', label: '管理员', hint: '完整功能 · 含系统管理' },
+  { username: 'monitor', password: 'admin123', label: '监控员', hint: '实时 · 告警 · 历史' },
+  { username: 'operator', password: 'admin123', label: '运维员', hint: '工单与现场处置' },
+];
+
 const rules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
 };
 
-async function handleLogin() {
-  if (!formRef.value) {
-    return;
-  }
+function fillRole(r) {
+  form.username = r.username;
+  form.password = r.password;
+}
 
+async function handleLogin() {
+  if (!formRef.value) return;
   const valid = await formRef.value.validate().catch(() => false);
-  if (!valid) {
-    return;
-  }
+  if (!valid) return;
 
   loading.value = true;
   try {
@@ -101,135 +152,309 @@ async function handleLogin() {
 
 <style scoped>
 .login-page {
+  position: relative;
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  background: var(--bg-canvas);
-}
-
-.visual-side {
-  position: relative;
+  background: var(--lin-canvas);
+  color: var(--lin-ink);
   overflow: hidden;
-  min-height: 20rem;
-}
-
-.hero-image {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-.visual-mask {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(115deg, rgba(6, 28, 52, 0.84), rgba(16, 54, 89, 0.72) 55%, rgba(29, 94, 149, 0.52)),
-    linear-gradient(180deg, rgba(10, 25, 42, 0) 40%, rgba(10, 25, 42, 0.56));
-}
-
-.visual-content {
-  position: relative;
-  z-index: 1;
-  color: #f3f7fc;
-  padding: clamp(1.75rem, 2.2vw, 3.5rem);
-  max-inline-size: 34rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
 }
 
-.visual-badge {
-  width: fit-content;
-  border: 1px solid rgba(243, 247, 252, 0.35);
-  border-radius: var(--radius-sm);
-  padding: 0.3125rem 0.625rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+.login-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--lin-hairline);
+  background: var(--glass-fill-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
 
-.visual-side h1 {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--lin-primary-hover);
+  background: color-mix(in srgb, var(--lin-primary) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lin-primary) 36%, transparent);
+  border-radius: 8px;
+}
+
+.brand-name {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+}
+
+.login-grid {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 64px;
+  padding: clamp(32px, 6vw, 96px);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 580px;
+}
+
+.hero h1 {
   margin: 0;
-  font-size: clamp(1.9rem, 2.5vw, 2.8rem);
-  line-height: 1.2;
-  letter-spacing: 0.01em;
 }
 
-.visual-side p {
+.hero-sub {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: rgba(243, 247, 252, 0.9);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--lin-ink-muted);
+  max-width: 540px;
 }
 
-.visual-side ul {
-  margin: 0.4rem 0 0;
-  padding-left: 1.1rem;
-  line-height: 1.8;
-  font-size: 0.875rem;
-  color: rgba(243, 247, 252, 0.92);
+.hero-marks {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
+
+.hero-marks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--lin-ink-muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot--ok { background: var(--lin-success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lin-success) 22%, transparent); }
+.dot--info { background: var(--lin-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lin-primary) 22%, transparent); }
+.dot--warn { background: var(--lin-warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lin-warn) 22%, transparent); }
 
 .form-side {
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 2vw, 2rem);
 }
 
 .form-card {
-  width: min(100%, 27rem);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line-soft);
-  background: color-mix(in srgb, var(--surface) 93%, var(--bg-pane));
-  box-shadow: var(--shadow-panel);
-  padding: clamp(1.25rem, 1.6vw, 1.9rem);
+  width: min(100%, 420px);
+  background: var(--glass-fill-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 18px;
+  padding: 32px;
+  position: relative;
+  box-shadow: var(--shadow-product);
 }
 
-.form-card h2 {
+.form-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--lin-primary) 32%, transparent), transparent 55%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.form-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.form-card__header h2 {
   margin: 0;
-  font-size: 1.75rem;
-  line-height: 1.2;
+  font-size: 28px;
   font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--lin-ink);
 }
 
-.form-card p {
-  margin: 0.5rem 0 1.25rem;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
+.form-card__header p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lin-ink-subtle);
 }
 
 .login-btn {
   width: 100%;
-  margin-top: 0.25rem;
+  margin-top: 4px;
+  height: 44px;
+  /* Apple signature pill capsule */
+  border-radius: 9999px !important;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.demo-box {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-soft);
-  background: var(--surface-muted);
+.arrow {
+  display: inline-block;
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
-.demo-box h3 {
-  margin: 0 0 0.4rem;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+.login-btn:hover .arrow {
+  transform: translateX(3px);
 }
 
-.demo-box p {
-  margin: 0.25rem 0;
-  font-size: 0.8125rem;
+.role-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+  color: var(--lin-ink-subtle);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
 }
 
-@media (max-width: 61rem) {
-  .login-page {
+.role-divider::before,
+.role-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--lin-hairline);
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.role-chip {
+  appearance: none;
+  background: var(--lin-surface-1);
+  border: 1px solid var(--lin-hairline);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    transform 120ms var(--ease-apple);
+}
+
+.role-chip:hover {
+  background: var(--lin-surface-2);
+  border-color: var(--lin-hairline-strong);
+}
+
+.role-chip:active {
+  transform: scale(0.96);
+}
+
+.role-chip.active {
+  border-color: color-mix(in srgb, var(--lin-primary) 50%, transparent);
+  background: color-mix(in srgb, var(--lin-primary) 8%, white);
+}
+
+.role-chip__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.role-chip__row strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lin-ink);
+}
+
+.role-chip__user {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--lin-ink-subtle);
+}
+
+.role-chip__hint {
+  font-size: 11px;
+  color: var(--lin-ink-subtle);
+  line-height: 1.4;
+}
+
+.form-card__foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lin-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--lin-ink-subtle);
+}
+
+:deep(.el-form-item) {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 60rem) {
+  .login-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px 24px;
   }
 
-  .visual-content {
-    max-inline-size: 100%;
+  .hero {
+    text-align: left;
+  }
+
+  .role-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

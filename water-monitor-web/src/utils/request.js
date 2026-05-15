@@ -1,8 +1,12 @@
 import axios from 'axios';
+import mockAdapter from '../mock/mockAdapter';
+
+const USE_MOCK = (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false';
 
 const request = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8080',
   timeout: 15000,
+  ...(USE_MOCK ? { adapter: mockAdapter } : {}),
 });
 
 request.interceptors.request.use((config) => {

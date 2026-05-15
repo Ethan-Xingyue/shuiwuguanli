@@ -1,93 +1,328 @@
+/* =============================================================
+ * Linear-inspired dark theme for AquaFlow water monitoring
+ * Tokens align to voltagent/awesome-design-md/design-md/linear.app
+ * ============================================================= */
+
 :root {
   color-scheme: light;
-  --brand-700: #0f3f72;
-  --brand-600: #155595;
-  --brand-500: #1c69b3;
-  --brand-400: #2f82cb;
-  --brand-200: #cfe1f4;
-  --brand-100: #e8f1fb;
-  --bg-canvas: #eef3f8;
-  --bg-pane: #f7f9fc;
-  --surface: #ffffff;
-  --surface-muted: #f4f7fb;
-  --line-soft: #d7e1ed;
-  --line-strong: #c3d0de;
-  --glass-fill: rgba(255, 255, 255, 0.68);
-  --glass-stroke: rgba(189, 204, 221, 0.5);
-  --glass-highlight: rgba(255, 255, 255, 0.62);
-  --text-primary: #17212b;
-  --text-secondary: #4e6278;
-  --text-subtle: #6f8399;
-  --ok: #1f8a52;
-  --warn: #a7631a;
-  --danger: #b23732;
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --shadow-panel: 0 0.375rem 1.125rem rgba(15, 41, 69, 0.08);
-  --shadow-glass: 0 0.1875rem 0.875rem rgba(15, 41, 69, 0.06);
-  --shadow-focus: 0 0 0 0.125rem rgba(28, 105, 179, 0.22);
-  --motion-fast: 160ms;
+
+  /* === Brand: Apple Action Blue (single accent, water-themed) === */
+  --lin-primary: #0066cc;          /* Apple Action Blue */
+  --lin-primary-hover: #0077ed;
+  --lin-primary-focus: #0071e3;    /* Apple Focus Blue */
+  --lin-primary-secure: #155595;
+
+  /* === Surface palette: Apple light + water tint === */
+  --lin-canvas: #f3f6fb;           /* pale ice-blue, water-themed */
+  --lin-surface-1: #ffffff;        /* Apple Canvas */
+  --lin-surface-2: #f5f5f7;        /* Apple Parchment */
+  --lin-surface-3: #eaf1f9;        /* shallow water tint */
+  --lin-surface-4: #fafafc;        /* Apple Pearl Button */
+
+  /* === Apple-style soft hairlines (alpha, not hard color) === */
+  --lin-hairline: rgba(15, 41, 69, 0.08);
+  --lin-hairline-strong: rgba(15, 41, 69, 0.14);
+  --lin-hairline-tertiary: rgba(15, 41, 69, 0.22);
+
+  /* === Apple Ink scale === */
+  --lin-ink: #1d1d1f;              /* Apple Near-Black */
+  --lin-ink-muted: #4a4a4d;
+  --lin-ink-subtle: #6e6e73;
+  --lin-ink-tertiary: #a1a1a6;
+
+  /* === Semantic === */
+  --lin-success: #1f8a52;
+  --lin-warn: #b8741f;
+  --lin-danger: #d23633;
+  --lin-info: var(--lin-primary);
+
+  /* === Legacy aliases (so existing page-scoped styles keep working) === */
+  --brand-700: var(--lin-primary-focus);
+  --brand-600: var(--lin-primary);
+  --brand-500: var(--lin-primary);
+  --brand-400: var(--lin-primary-hover);
+  --brand-200: color-mix(in srgb, var(--lin-primary) 32%, transparent);
+  --brand-100: color-mix(in srgb, var(--lin-primary) 18%, transparent);
+
+  --bg-canvas: var(--lin-canvas);
+  --bg-pane: var(--lin-canvas);
+  --surface: var(--lin-surface-1);
+  --surface-muted: var(--lin-surface-2);
+  --line-soft: var(--lin-hairline);
+  --line-strong: var(--lin-hairline-strong);
+  --glass-fill: var(--lin-surface-1);
+  --glass-stroke: var(--lin-hairline);
+  --glass-highlight: transparent;
+
+  --text-primary: var(--lin-ink);
+  --text-secondary: var(--lin-ink-muted);
+  --text-subtle: var(--lin-ink-subtle);
+
+  --ok: var(--lin-success);
+  --warn: var(--lin-warn);
+  --danger: var(--lin-danger);
+
+  /* === Linear 4px-base spacing === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* === Linear radius === */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* === Shadow tokens (kept; overridden below by Apple material tokens) === */
+  --shadow-glass: 0 1px 2px rgba(15, 41, 69, 0.04);
+  --shadow-focus: 0 0 0 4px color-mix(in srgb, var(--lin-primary-focus) 22%, transparent);
+
+  --motion-fast: 140ms;
   --motion-base: 220ms;
-  --motion-slow: 280ms;
+  --motion-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasis: cubic-bezier(0.16, 0.12, 0.08, 1);
-  --el-color-primary: var(--brand-500);
-  --el-border-radius-base: var(--radius-sm);
-  --el-border-radius-small: var(--radius-xs);
-  --el-border-radius-round: 62.5rem;
-  --el-border-radius-circle: 62.5rem;
+  /* Apple-quality motion curve (used on press / lift) */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Apple-quality material tokens (light surfaces, frosted glass) */
+  --glass-blur: saturate(180%) blur(20px);
+  --glass-fill-strong: rgba(255, 255, 255, 0.74);
+  --glass-fill-soft: rgba(245, 247, 251, 0.6);
+  --glass-border: rgba(15, 41, 69, 0.08);
+  --shadow-product: 0 30px 80px -30px rgba(15, 41, 69, 0.22), 0 6px 24px -12px rgba(0, 102, 204, 0.18);
+  --shadow-elevated: 0 24px 64px -32px rgba(15, 41, 69, 0.2);
+  --shadow-panel: 0 1px 2px rgba(15, 41, 69, 0.04), 0 8px 24px -12px rgba(15, 41, 69, 0.08);
 }
 
-* {
-  box-sizing: border-box;
+/* Override Element Plus tokens for Apple-light canvas */
+html,
+:root {
+  --el-color-primary: var(--lin-primary);
+  --el-color-primary-light-3: color-mix(in srgb, var(--lin-primary) 65%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--lin-primary) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--lin-primary) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--lin-primary) 20%, white);
+  --el-color-primary-light-9: color-mix(in srgb, var(--lin-primary) 10%, white);
+  --el-color-primary-dark-2: var(--lin-primary-focus);
+
+  --el-color-success: var(--lin-success);
+  --el-color-warning: var(--lin-warn);
+  --el-color-danger: var(--lin-danger);
+  --el-color-error: var(--lin-danger);
+  --el-color-info: var(--lin-ink-subtle);
+
+  --el-border-radius-base: var(--radius-md);
+  --el-border-radius-small: var(--radius-sm);
+
+  --el-bg-color: var(--lin-surface-1);
+  --el-bg-color-overlay: var(--lin-surface-1);
+  --el-bg-color-page: var(--lin-canvas);
+
+  --el-text-color-primary: var(--lin-ink);
+  --el-text-color-regular: var(--lin-ink-muted);
+  --el-text-color-secondary: var(--lin-ink-subtle);
+  --el-text-color-placeholder: var(--lin-ink-tertiary);
+  --el-text-color-disabled: var(--lin-ink-tertiary);
+
+  --el-border-color: var(--lin-hairline);
+  --el-border-color-light: var(--lin-hairline);
+  --el-border-color-lighter: var(--lin-hairline);
+  --el-border-color-extra-light: var(--lin-hairline);
+  --el-border-color-dark: var(--lin-hairline-strong);
+
+  --el-fill-color: var(--lin-surface-2);
+  --el-fill-color-light: var(--lin-surface-2);
+  --el-fill-color-lighter: var(--lin-surface-4);
+  --el-fill-color-blank: var(--lin-surface-1);
+  --el-fill-color-darker: var(--lin-surface-3);
+
+  --el-mask-color: rgba(15, 41, 69, 0.4);
+  --el-disabled-bg-color: var(--lin-surface-2);
+  --el-disabled-text-color: var(--lin-ink-tertiary);
+  --el-disabled-border-color: var(--lin-hairline);
 }
+
+* { box-sizing: border-box; }
 
 html,
-body,
 #app {
   width: 100%;
   min-height: 100%;
   margin: 0;
 }
 
+/*
+ * 「海边潮水来了」: 多波段左→右潮汐渐变背景
+ * 上层：白色海雾高光（俯瞰水面那种光泽）
+ * 中层：彩色波峰带，14s 周期左右往返（涨潮 → 退潮）
+ * 底层：贝壳/沙岸渐变兜底
+ */
 body {
-  font-family: "SF Pro Display", "SF Pro Text", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
-  color: var(--text-primary);
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
   background:
-    radial-gradient(circle at 18% 0%, rgba(29, 105, 179, 0.1), transparent 32%),
-    radial-gradient(circle at 84% 96%, rgba(18, 76, 132, 0.08), transparent 36%),
-    linear-gradient(180deg, #f3f7fb 0%, var(--bg-canvas) 100%);
+    radial-gradient(ellipse 80% 28% at 50% -10%, rgba(255, 255, 255, 0.65), transparent 70%),
+    radial-gradient(ellipse 60% 24% at 0% 50%, rgba(255, 255, 255, 0.45), transparent 70%),
+    linear-gradient(90deg,
+      #b9d4e6 0%,
+      #d3e3ee 12%,
+      #b3d0e3 25%,
+      #dfedf5 38%,
+      #bcd6e7 50%,
+      #e4eff6 63%,
+      #b6d2e4 75%,
+      #d8e8f1 88%,
+      #bdd7e8 100%
+    );
+  background-size:
+    100% 100%,
+    100% 100%,
+    260% 100%;
+  background-position:
+    0% 0%,
+    0% 0%,
+    0% 50%;
+  background-attachment: fixed;
+  animation: tide-flow 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
-img {
-  display: block;
-  max-width: 100%;
+@keyframes tide-flow {
+  0% {
+    background-position: 0% 0%, 0% 0%, 0% 50%;
+  }
+  50% {
+    background-position: 0% 0%, 0% 0%, 100% 50%;
+  }
+  100% {
+    background-position: 0% 0%, 0% 0%, 0% 50%;
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
 }
 
+body {
+  /* SF Pro priority (macOS / iOS); Inter as substitution per Apple DESIGN.md */
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  letter-spacing: -0.012em;
+  color: var(--lin-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* === Typography utility classes === */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--lin-ink-subtle);
+}
+
+.display-xl {
+  /* Apple hero-display: 56px/600/1.07/-0.28px, scaled responsively */
+  font-size: clamp(40px, 5.4vw, 72px);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.022em;
+  color: var(--lin-ink);
+}
+
+.display-lg {
+  /* Apple display-lg: 40px/600/1.10 */
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--lin-ink);
+}
+
+.display-md {
+  /* Apple display-md: 34px/600/1.47/-0.374px */
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.body-lg { font-size: 19px; line-height: 1.47; letter-spacing: -0.01em; color: var(--lin-ink-muted); }
+/* Apple body baseline is 17px (not 16px) — adopted on narrative copy only */
+.body { font-size: 17px; line-height: 1.47; letter-spacing: -0.012em; color: var(--lin-ink-muted); }
+.body-sm { font-size: 14px; line-height: 1.5; letter-spacing: -0.008em; color: var(--lin-ink-muted); }
+.caption { font-size: 12px; line-height: 1.4; color: var(--lin-ink-subtle); }
+.mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13px; }
+
+/* === Apple-quality material utilities (frosted glass + product shadow) === */
+.glass-pane {
+  background: var(--glass-fill-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.glass-soft {
+  background: var(--glass-fill-soft);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.product-shadow {
+  box-shadow: var(--shadow-product);
+}
+
+.elevated-shadow {
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Apple signature pill capsule (used on hero CTAs) */
+.btn-pill {
+  border-radius: 9999px !important;
+  padding: 11px 22px !important;
+  height: auto !important;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, var(--lin-ink) 0%, var(--lin-primary-hover) 50%, var(--lin-ink) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-sweep 6s ease-in-out infinite;
+}
+
+@keyframes gradient-sweep {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* === Layout primitives === */
 .page-shell {
   display: flex;
   flex-direction: column;
-  gap: 1.125rem;
+  gap: 24px;
 }
 
 .page-title {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
+  align-items: flex-end;
+  gap: 16px;
 }
 
 .page-title > div:first-child {
@@ -96,188 +331,369 @@ a {
 
 .page-title h2 {
   margin: 0;
-  font-size: clamp(1.2rem, 1rem + 0.46vw, 1.5rem);
-  line-height: 1.25;
+  font-size: 28px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: var(--lin-ink);
 }
 
 .page-title p {
-  margin: 0.375rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.55;
-  max-inline-size: 40rem;
+  margin: 6px 0 0;
+  color: var(--lin-ink-subtle);
+  font-size: 14px;
+  line-height: 1.5;
+  max-inline-size: 540px;
 }
 
 .panel {
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  /* 让潮水从面板透过来：白色玻璃 + 背后模糊，海雾从左到右扫过卡片 */
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 60%, rgba(232, 240, 247, 0.72) 100%);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 14px;
+  padding: 24px;
   box-shadow: var(--shadow-panel);
-  padding: var(--space-4);
-  animation: rise-in var(--motion-slow) var(--ease-emphasis) both;
+  animation: rise-in 320ms var(--ease-emphasis) both;
 }
 
 .panel--glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), var(--glass-fill));
-  border: 1px solid var(--glass-stroke);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.56),
-    var(--shadow-glass);
-  backdrop-filter: blur(0.625rem);
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.78) 0%, rgba(232, 240, 247, 0.62) 100%);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .panel--table {
   overflow: hidden;
+  padding: 24px;
 }
 
 .panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .panel-head h3,
 .panel h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 15px;
   font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--lin-ink);
 }
 
 .info-muted {
-  color: var(--text-secondary);
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  color: var(--lin-ink-subtle);
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .metric-value {
   margin: 0;
-  font-size: clamp(1.55rem, 1.3rem + 0.6vw, 1.9rem);
-  line-height: 1.1;
+  font-size: 32px;
+  line-height: 1.05;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.6px;
+  color: var(--lin-ink);
 }
 
+/* === Filter form === */
 .filter-form {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 0 var(--space-2);
+  gap: 0 12px;
 }
 
 .filter-form .el-form-item {
-  margin-bottom: var(--space-3);
-}
-
-.filter-form .el-form-item__content {
-  min-inline-size: 8.5rem;
+  margin-bottom: 12px;
 }
 
 .filter-form .el-form-item__label {
-  color: var(--text-secondary);
+  color: var(--lin-ink-subtle);
   font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
-.filter-form .el-select :is(.el-select__placeholder, .el-select__selected-item),
-.filter-form .el-input__inner {
-  color: var(--text-primary);
-}
+.field-compact { inline-size: min(100%, 160px); }
+.field-standard { inline-size: min(100%, 192px); }
+.field-wide { inline-size: min(100%, 224px); }
 
-.field-compact {
-  inline-size: min(100%, 10rem);
-}
-
-.field-standard {
-  inline-size: min(100%, 12rem);
-}
-
-.field-wide {
-  inline-size: min(100%, 14rem);
-}
-
-.el-table,
+/* === Element Plus dark adaptations === */
 .el-input__wrapper,
 .el-select__wrapper,
-.el-textarea__inner,
 .el-picker__wrapper,
-.el-upload-dragger,
-.el-descriptions,
-.el-card {
-  border-radius: var(--radius-sm) !important;
-}
-
-.el-table {
-  --el-table-border-color: color-mix(in srgb, var(--line-soft) 86%, white 14%);
-  --el-table-header-bg-color: #f6f9fd;
-  --el-table-row-hover-bg-color: color-mix(in srgb, var(--brand-100) 40%, transparent);
-}
-
-.data-table .el-table__cell {
-  padding: 0.625rem 0;
-}
-
-.data-table .el-table__header-wrapper th {
-  font-weight: 600;
-  color: #2c3c4f;
-}
-
-.data-table .el-table__body .cell {
-  color: #2b3a4d;
-}
-
-.el-input__wrapper,
-.el-select__wrapper,
-.el-picker__wrapper {
-  box-shadow: 0 0 0 1px var(--line-soft) inset !important;
+.el-textarea__inner {
+  background: var(--lin-surface-2) !important;
+  box-shadow: 0 0 0 1px var(--lin-hairline) inset !important;
+  border-radius: 8px !important;
+  transition: box-shadow var(--motion-fast) var(--ease-standard) !important;
 }
 
 .el-input__wrapper.is-focus,
 .el-select__wrapper.is-focused,
 .el-picker__wrapper.is-focus {
-  box-shadow: var(--shadow-focus), 0 0 0 1px var(--brand-400) inset !important;
+  box-shadow: 0 0 0 2px var(--lin-primary-focus) inset !important;
+}
+
+.el-input__inner,
+.el-textarea__inner {
+  color: var(--lin-ink) !important;
+}
+
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: var(--lin-ink-tertiary) !important;
+}
+
+.el-input--large .el-input__wrapper,
+.el-input--large {
+  --el-input-height: 44px;
 }
 
 .el-button:not(.is-link):not(.is-text) {
-  border-radius: var(--radius-sm);
-  border-color: var(--line-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.64);
+  border-radius: 8px;
+  background: var(--lin-surface-2);
+  border: 1px solid var(--lin-hairline);
+  color: var(--lin-ink);
+  font-weight: 500;
+  font-size: 14px;
+  height: 36px;
+  padding: 0 14px;
+  letter-spacing: -0.008em;
+  box-shadow: none;
+  /* Apple-quality press scale + Linear surface transition */
   transition:
-    transform var(--motion-fast) var(--ease-standard),
     background-color var(--motion-fast) var(--ease-standard),
     border-color var(--motion-fast) var(--ease-standard),
-    box-shadow var(--motion-fast) var(--ease-standard);
+    color var(--motion-fast) var(--ease-standard),
+    transform 120ms var(--ease-apple);
 }
 
 .el-button:not(.is-link):not(.is-text):hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--brand-500) 45%, var(--line-strong));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.68),
-    0 0 0 1px rgba(28, 105, 179, 0.14);
+  background: var(--lin-surface-3);
+  border-color: var(--lin-hairline-strong);
+  color: var(--lin-ink);
+  transform: none;
 }
 
 .el-button:not(.is-link):not(.is-text):active {
-  transform: translateY(0);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: var(--lin-surface-4);
+  /* Apple signature press: scale(0.95) — system-wide micro-interaction */
+  transform: scale(0.96);
+  box-shadow: none;
 }
 
 .el-button--primary {
-  border-color: color-mix(in srgb, var(--brand-700) 65%, black 10%);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand-500) 85%, white 15%), var(--brand-600));
+  background: var(--lin-primary) !important;
+  border-color: var(--lin-primary) !important;
+  color: #ffffff !important;
 }
 
 .el-button--primary:hover {
-  border-color: var(--brand-700);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand-500) 72%, white 28%), color-mix(in srgb, var(--brand-600) 90%, black 10%));
+  background: var(--lin-primary-hover) !important;
+  border-color: var(--lin-primary-hover) !important;
+}
+
+.el-button--primary:active {
+  background: var(--lin-primary-focus) !important;
+  border-color: var(--lin-primary-focus) !important;
+}
+
+.el-button--danger {
+  background: var(--lin-danger) !important;
+  border-color: var(--lin-danger) !important;
+  color: #ffffff !important;
+}
+
+.el-button--large {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
 }
 
 .el-link.el-link--primary {
-  color: var(--brand-500);
+  color: var(--lin-primary);
 }
 
+.el-link.el-link--primary:hover {
+  color: var(--lin-primary-hover);
+}
+
+.el-link.el-link--danger {
+  color: var(--lin-danger);
+}
+
+/* === Element Plus Table === */
+.el-table {
+  background: transparent !important;
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--lin-surface-2);
+  --el-table-row-hover-bg-color: var(--lin-surface-2);
+  --el-table-border-color: var(--lin-hairline);
+  --el-table-header-text-color: var(--lin-ink);
+  --el-table-text-color: var(--lin-ink-muted);
+  --el-table-current-row-bg-color: var(--lin-surface-3);
+  color: var(--lin-ink-muted) !important;
+}
+
+.el-table th.el-table__cell {
+  background: var(--lin-surface-2) !important;
+  color: var(--lin-ink) !important;
+  font-weight: 600 !important;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--lin-hairline) !important;
+}
+
+.el-table td.el-table__cell {
+  background: transparent !important;
+  border-bottom: 1px solid var(--lin-hairline) !important;
+  font-size: 14px;
+  color: var(--lin-ink-muted) !important;
+  padding: 12px 0 !important;
+}
+
+.el-table__inner-wrapper::before,
+.el-table::before {
+  display: none !important;
+}
+
+.el-table tr.el-table__row:hover > td.el-table__cell {
+  background: var(--lin-surface-2) !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: color-mix(in srgb, var(--lin-surface-1) 88%, var(--lin-surface-2)) !important;
+}
+
+.data-table .el-table__header-wrapper th {
+  font-weight: 600;
+  color: var(--lin-ink);
+}
+
+/* === Cards / popovers / dropdowns === */
+.el-card {
+  background: var(--lin-surface-1) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  color: var(--lin-ink) !important;
+  border-radius: 12px !important;
+  --el-card-bg-color: var(--lin-surface-1);
+}
+
+.el-popper.is-light,
+.el-popper.is-dark {
+  background: var(--lin-surface-2) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  color: var(--lin-ink) !important;
+  --el-popper-bg-color: var(--lin-surface-2);
+  --el-popper-border-color: var(--lin-hairline);
+  border-radius: 10px !important;
+}
+
+.el-popper.is-light .el-popper__arrow::before,
+.el-popper.is-dark .el-popper__arrow::before {
+  background: var(--lin-surface-2) !important;
+  border: 1px solid var(--lin-hairline) !important;
+}
+
+.el-dropdown-menu {
+  background: var(--lin-surface-2) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+}
+
+.el-dropdown-menu__item {
+  color: var(--lin-ink-muted) !important;
+  border-radius: 6px;
+  margin: 2px 0;
+}
+
+.el-dropdown-menu__item:hover,
+.el-dropdown-menu__item:focus {
+  background: var(--lin-surface-3) !important;
+  color: var(--lin-ink) !important;
+}
+
+.el-select-dropdown {
+  background: var(--lin-surface-2) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  border-radius: 10px !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--lin-ink-muted) !important;
+  border-radius: 6px;
+  margin: 2px 4px;
+}
+
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+  background: var(--lin-surface-3) !important;
+  color: var(--lin-ink) !important;
+}
+
+.el-select-dropdown__item.selected {
+  color: var(--lin-primary) !important;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--lin-primary) 12%, transparent) !important;
+}
+
+/* === Pagination === */
+.el-pagination {
+  --el-pagination-bg-color: var(--lin-surface-2);
+  --el-pagination-button-color: var(--lin-ink-muted);
+  --el-pagination-hover-color: var(--lin-primary);
+  --el-pagination-text-color: var(--lin-ink-muted);
+  --el-pagination-button-disabled-color: var(--lin-ink-tertiary);
+  --el-pagination-button-disabled-bg-color: var(--lin-surface-2);
+  color: var(--lin-ink-muted) !important;
+}
+
+.el-pager li {
+  background: var(--lin-surface-2) !important;
+  color: var(--lin-ink-muted) !important;
+  border-radius: 6px !important;
+  margin: 0 2px;
+  min-width: 32px;
+}
+
+.el-pager li:hover {
+  background: var(--lin-surface-3) !important;
+  color: var(--lin-ink) !important;
+}
+
+.el-pager li.is-active {
+  background: var(--lin-primary) !important;
+  color: #ffffff !important;
+}
+
+.btn-prev, .btn-next {
+  background: var(--lin-surface-2) !important;
+  color: var(--lin-ink-muted) !important;
+  border-radius: 6px !important;
+}
+
+/* === Form === */
+.el-form-item__label {
+  color: var(--lin-ink-subtle) !important;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* === Tags / pills === */
 .tag-danger,
 .tag-warn,
 .tag-ok,
@@ -285,67 +701,196 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #ffffff;
+  border-radius: 9999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid transparent;
 }
 
 .tag-danger {
-  background: color-mix(in srgb, var(--danger) 86%, #5a1e1c);
+  background: color-mix(in srgb, var(--lin-danger) 12%, white);
+  border-color: color-mix(in srgb, var(--lin-danger) 32%, transparent);
+  color: #a8201d;
 }
 
 .tag-warn {
-  background: color-mix(in srgb, var(--warn) 88%, #5f3910);
+  background: color-mix(in srgb, var(--lin-warn) 14%, white);
+  border-color: color-mix(in srgb, var(--lin-warn) 32%, transparent);
+  color: #8a5510;
 }
 
 .tag-ok {
-  background: color-mix(in srgb, var(--ok) 90%, #165b36);
+  background: color-mix(in srgb, var(--lin-success) 12%, white);
+  border-color: color-mix(in srgb, var(--lin-success) 32%, transparent);
+  color: #15663b;
 }
 
 .tag-neutral {
-  background: color-mix(in srgb, #64788f 90%, #26384a);
+  background: var(--lin-surface-2);
+  border-color: var(--lin-hairline);
+  color: var(--lin-ink-muted);
 }
 
 .table-footer {
-  margin-top: var(--space-3);
+  margin-top: 16px;
   display: flex;
   justify-content: flex-end;
 }
 
 .quick-tag {
   cursor: pointer;
-  border-radius: var(--radius-sm);
-  border-color: color-mix(in srgb, var(--line-soft) 80%, white 20%);
+  border-radius: 9999px;
+  border: 1px solid var(--lin-hairline);
+  background: var(--lin-surface-2);
+  color: var(--lin-ink-muted);
 }
 
 .action-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 10px;
 }
 
 .action-row .el-button + .el-button::before {
   content: "";
   display: inline-block;
   width: 1px;
-  height: 0.75rem;
-  margin-right: 0.625rem;
-  background: color-mix(in srgb, var(--line-soft) 70%, transparent);
+  height: 12px;
+  margin-right: 10px;
+  background: var(--lin-hairline);
 }
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
+/* === Scrollbar === */
+.el-scrollbar__thumb {
+  background-color: var(--lin-hairline-strong) !important;
+  opacity: 0.6;
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.el-scrollbar__thumb:hover {
+  opacity: 1;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--lin-hairline-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--lin-ink-tertiary); }
+
+/* === Dialog / Drawer / Message === */
+.el-dialog,
+.el-drawer {
+  background: var(--lin-surface-1) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  border-radius: 12px !important;
+}
+
+.el-dialog__title,
+.el-drawer__title {
+  color: var(--lin-ink) !important;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.el-dialog__body,
+.el-drawer__body {
+  color: var(--lin-ink-muted) !important;
+}
+
+.el-divider {
+  border-color: var(--lin-hairline) !important;
+  background-color: var(--lin-hairline) !important;
+}
+
+.el-tabs__item {
+  color: var(--lin-ink-subtle) !important;
+}
+
+.el-tabs__item.is-active {
+  color: var(--lin-primary) !important;
+}
+
+.el-tabs__active-bar {
+  background-color: var(--lin-primary) !important;
+}
+
+.el-tabs__nav-wrap::after {
+  background-color: var(--lin-hairline) !important;
+  height: 1px;
+}
+
+.el-message {
+  background: var(--lin-surface-2) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  color: var(--lin-ink) !important;
+  border-radius: 10px !important;
+}
+
+.el-notification {
+  background: var(--lin-surface-2) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  border-radius: 12px !important;
+}
+
+.el-notification__title {
+  color: var(--lin-ink) !important;
+}
+
+.el-notification__content {
+  color: var(--lin-ink-muted) !important;
+}
+
+.el-message-box {
+  background: var(--lin-surface-1) !important;
+  border: 1px solid var(--lin-hairline) !important;
+  border-radius: 12px !important;
+}
+
+.el-message-box__title,
+.el-message-box__content,
+.el-message-box__message {
+  color: var(--lin-ink) !important;
+}
+
+.el-badge__content {
+  background: var(--lin-danger) !important;
+  border: 1px solid var(--lin-canvas) !important;
+}
+
+.el-empty__description p {
+  color: var(--lin-ink-subtle) !important;
+}
+
+.el-tag {
+  background: var(--lin-surface-2) !important;
+  border-color: var(--lin-hairline) !important;
+  color: var(--lin-ink-muted) !important;
+  border-radius: 9999px !important;
+}
+
+.el-tag.el-tag--primary {
+  background: color-mix(in srgb, var(--lin-primary) 14%, transparent) !important;
+  border-color: color-mix(in srgb, var(--lin-primary) 36%, transparent) !important;
+  color: var(--lin-primary-hover) !important;
+}
+
+/* === Loading mask === */
+.el-loading-mask {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(4px);
+}
+
+.el-loading-spinner .path {
+  stroke: var(--lin-primary) !important;
+}
+
+/* === Animations === */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .view-fade-enter-active,
@@ -358,7 +903,7 @@ a {
 .view-fade-enter-from,
 .view-fade-leave-to {
   opacity: 0;
-  transform: translateY(0.375rem);
+  transform: translateY(6px);
 }
 
 @media (max-width: 56rem) {
@@ -367,8 +912,9 @@ a {
     flex-direction: column;
   }
 
-  .panel {
-    padding: 0.875rem;
+  .panel,
+  .panel--table {
+    padding: 16px;
   }
 
   .field-compact,

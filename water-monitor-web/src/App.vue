@@ -4,4 +4,9 @@
       <component :is="Component" />
     </transition>
   </router-view>
+  <ClickRipple />
 </template>
+
+<script setup>
+import ClickRipple from './components/ClickRipple.vue';
+</script>
