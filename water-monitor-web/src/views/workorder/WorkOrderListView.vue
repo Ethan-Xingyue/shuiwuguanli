@@ -5,6 +5,13 @@
         <h2>工单管理</h2>
         <p>支持派单、接单、完成、关闭全流程</p>
       </div>
+      <el-radio-group v-model="scope" size="default" @change="onScopeChange">
+        <el-radio-button label="all">全部工单</el-radio-button>
+        <el-radio-button label="mine">
+          我的工单
+          <span v-if="myCount > 0" class="scope-badge">{{ myCount }}</span>
+        </el-radio-button>
+      </el-radio-group>
     </div>
 
     <section class="panel panel--glass">
@@ -87,7 +94,7 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive, ref, computed } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import {
   acceptWorkOrder,
@@ -98,11 +105,20 @@ import {
   getWorkOrderPage,
 } from '../../api/workorder';
 import { getUserOptions } from '../../api/system';
+import { useUserStore } from '../../store/user';
+
+const userStore = useUserStore();
 
 const loading = ref(false);
 const saving = ref(false);
 const rows = ref([]);
 const total = ref(0);
+const myCount = ref(0);
+
+// operator 角色默认进"我的工单"
+const scope = ref(userStore.profile.role === 'operator' ? 'mine' : 'all');
+
+const currentUsername = computed(() => userStore.profile.username);
 
 const query = reactive({
   pageNum: 1,
@@ -112,6 +128,36 @@ const query = reactive({
   assignee: '',
   status: '',
 });
+
+function buildQuery() {
+  const q = { ...query };
+  if (scope.value === 'mine' && currentUsername.value) {
+    q.mine = currentUsername.value;
+  }
+  return q;
+}
+
+function onScopeChange() {
+  query.pageNum = 1;
+  load();
+}
+
+async function refreshMyCount() {
+  if (!currentUsername.value) {
+    myCount.value = 0;
+    return;
+  }
+  try {
+    const data = await getWorkOrderPage({
+      pageNum: 1,
+      pageSize: 99,
+      mine: currentUsername.value,
+    });
+    myCount.value = Number(data.total || 0);
+  } catch {
+    myCount.value = 0;
+  }
+}
 
 const userOptions = ref([]);
 const assignDialog = ref(false);
@@ -142,9 +188,10 @@ function statusClass(status) {
 async function load() {
   loading.value = true;
   try {
-    const data = await getWorkOrderPage(query);
+    const data = await getWorkOrderPage(buildQuery());
     rows.value = data.records || [];
     total.value = Number(data.total || 0);
+    refreshMyCount();
   } catch (error) {
     ElMessage.error(error.message || '加载工单失败');
   } finally {
@@ -213,7 +260,8 @@ async function submitAssign() {
   saving.value = true;
   try {
     await assignWorkOrder(currentId.value, { assigneeId: assignForm.assigneeId });
-    ElMessage.success('派单成功');
+    const target = userOptions.value.find((u) => u.value === assignForm.assigneeId);
+    ElMessage.success(`派单成功 · 已通知 ${target?.label || '处理人'}`);
     assignDialog.value = false;
     load();
   } catch (error) {
@@ -264,3 +312,21 @@ onMounted(() => {
   load();
 });
 </script>
+
+<style scoped>
+.scope-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--lin-primary);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+</style>

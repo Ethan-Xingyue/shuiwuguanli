@@ -410,6 +410,23 @@ function disconnectNoticeSocket() {
   }
 }
 
+async function handleMockNotification(event) {
+  const me = userStore.profile.username;
+  const target = event?.detail?.targetUsername;
+  // 只在通知是发给当前用户时弹层 + 刷角标（防止派单方误以为收到自己派的单）
+  if (target && me && target !== me) return;
+  await Promise.all([loadUnreadCount(), loadNotifications()]);
+  if (event?.detail?.title) {
+    ElNotification({
+      title: event.detail.title,
+      message: '点击右上角铃铛查看详情',
+      type: 'info',
+      duration: 3200,
+      position: 'top-right',
+    });
+  }
+}
+
 onMounted(async () => {
   try {
     await userStore.refreshProfile();
@@ -418,6 +435,7 @@ onMounted(async () => {
   }
   await Promise.all([loadUnreadCount(), loadNotifications()]);
   connectNoticeSocket();
+  window.addEventListener('mock-notification', handleMockNotification);
 });
 
 function handleCommand(command) {
@@ -436,6 +454,7 @@ function handleCommand(command) {
 onBeforeUnmount(() => {
   clearInterval(timer);
   disconnectNoticeSocket();
+  window.removeEventListener('mock-notification', handleMockNotification);
 });
 </script>
 
